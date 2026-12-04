@@ -21,6 +21,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { getBrowserClient, isSupabaseConfigured } from '@/lib/supabase';
 import {
@@ -37,7 +38,21 @@ interface Float { id: number; x: number; y: number; text: string; combo?: number
 const QUARTER_WORDS = ['', 'A quarter.', 'Halfway.', 'Three quarters.', 'Full.'];
 let nextId = 1;
 
+/*
+ * The score bar is withheld on the TecFast surface (/tecfast): that is a
+ * company brand with its own dark theme, and the orange "this week" line is
+ * a personal-site device that would read as foreign there. The guard is a
+ * thin wrapper so none of the realtime subscriptions or effects below mount
+ * on that route at all. (ChromeGate handles the nav/footer; the score bar
+ * lives outside ChromeGate in the root layout, so it needs its own guard.)
+ */
 export function TopScoreBar() {
+  const pathname = usePathname();
+  if (pathname?.startsWith('/tecfast')) return null;
+  return <TopScoreBarInner />;
+}
+
+function TopScoreBarInner() {
   const [s, setS] = useState<Lite | null>(null);
   const [tag, setTag] = useState<string | null>(null);
   const [flare, setFlare] = useState(false);
