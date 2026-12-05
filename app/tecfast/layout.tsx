@@ -19,24 +19,25 @@ import styles from './tecfast.module.css';
  * template (absolute title) and tints the mobile browser chrome dark.
  */
 
+const TF_TITLE = 'TecFast Ventures — Software & AI for regulated industries';
 const TF_DESCRIPTION =
-  'TecFast Ventures (TFV) is a software studio and venture builder: AI-native products built, shipped and grown, for ourselves and for clients. Engineering, agents, and the systems around them.';
+  'Compliance-grade software and AI for regulated industries — the platforms marine surveyors, underwriters, flag-State registries and customs authorities actually run on. Real systems, built and shipped by TecFast Ventures.';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'TecFast Ventures — Software studio and venture builder',
+    absolute: TF_TITLE,
   },
   description: TF_DESCRIPTION,
   openGraph: {
     type: 'website',
-    title: 'TecFast Ventures — Software studio and venture builder',
+    title: TF_TITLE,
     description: TF_DESCRIPTION,
     url: 'https://husayngokal.com/tecfast',
     siteName: 'TecFast Ventures',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'TecFast Ventures — Software studio and venture builder',
+    title: TF_TITLE,
     description: TF_DESCRIPTION,
   },
   alternates: { canonical: '/tecfast' },

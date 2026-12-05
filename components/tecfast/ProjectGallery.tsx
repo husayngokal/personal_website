@@ -37,10 +37,13 @@ export function ProjectGallery({
         </div>
         <div className={`${styles.gShotWrap} ${fit === 'natural' ? styles.gNatural : ''}`}>
           <div className={styles.gShot} key={idx}>
-            <img src={images[idx]} alt={alt} loading="lazy" />
+            <img src={images[idx]} alt={n > 1 ? `${alt} — view ${idx + 1} of ${n}` : alt} loading="lazy" />
           </div>
         </div>
       </div>
+      {n > 1 && (
+        <span className={styles.srOnly} aria-live="polite">{`${alt}, view ${idx + 1} of ${n}`}</span>
+      )}
 
       {n > 1 && (
         <div className={styles.gNav}>

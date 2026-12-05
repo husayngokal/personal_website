@@ -68,7 +68,7 @@ const PROJECTS: Project[] = [
   {
     key: 'risk', name: 'Risk Matrix', logo: `${BRAND}/adoms-coat.png`, markClass: 'seal', line1: 'Pre-registration risk.', accent: 'Scored in minutes.',
     cat: 'On-prem due-diligence', status: 'build',
-    blurb: 'A risk-matrix portal for vessel pre-registration due diligence — EQUASIS, UN / UK / US / EU sanctions and shadow-fleet checks, weighted scoring and an AI OSINT sanity check — running on-premise inside the organisation’s own network.',
+    blurb: 'A risk-matrix portal for vessel pre-registration due diligence — Equasis, UN / UK / US / EU sanctions and shadow-fleet checks, weighted scoring and an AI OSINT sanity check — running on-premises inside the organisation’s own network.',
     chips: ['On-prem', 'Sanctions screening', 'AI OSINT', 'Scoring'], link: { kind: 'request' },
     shot: `${SHOTS}/risk.webp`, thumbs: [], fit: 'natural',
   },
@@ -78,7 +78,7 @@ const MORE = [
   {
     key: 'constellation', logo: `${BRAND}/constellation.png`, name: 'Constellation Marine Services',
     cat: 'Multilingual production site', host: 'constellationms.com', href: 'https://constellationms.com', shot: `${SHOTS}/constellation.webp`,
-    blurb: 'A multilingual marketing and services site in production — content-managed, fast, and built to run in several languages including right-to-left.',
+    blurb: 'A multilingual marketing and services site in production — content-managed, fast and built to run in several languages including right-to-left.',
   },
   {
     key: 'yacht', logo: `${BRAND}/yacht.png`, name: 'The Yacht Surveyors',
@@ -96,7 +96,7 @@ const MORE = [
 const INSTITUTIONS: { name: string; role: string; logo: string; emblem?: boolean }[] = [
   { name: 'Alibaba Cloud', role: 'Cloud platform', logo: `${BRAND}/alibaba-cloud.png` },
   { name: 'Constellation Marine', role: 'Survey & inspection group', logo: `${BRAND}/constellation.png`, emblem: true },
-  { name: 'ADOMS', role: 'Antigua & Barbuda flag state', logo: `${BRAND}/adoms-registry.png` },
+  { name: 'ADOMS', role: 'Antigua & Barbuda flag State', logo: `${BRAND}/adoms-registry.png` },
 ];
 
 function StatusTag({ status }: { status: 'live' | 'build' }) {
@@ -153,7 +153,7 @@ export default function TecFastPage() {
               </Reveal>
               <Reveal delay={120}>
                 <p className={styles.heroSub}>
-                  We build the platforms compliance-heavy teams — marine surveyors, underwriters, flag-State registries, customs authorities — actually run on. Real systems, in production, not prototypes.
+                  We build the platforms compliance-heavy teams — marine surveyors, underwriters, flag-State registries, customs authorities — actually run on. Real, seriously engineered systems: some live, most in active build.
                 </p>
               </Reveal>
               <Reveal delay={180}>
@@ -215,6 +215,7 @@ export default function TecFastPage() {
                   <span className={styles.num}>{String(i + 1).padStart(2, '0')}</span> · {p.cat}
                 </div>
                 <h2 className={styles.projTitle}>
+                  <span className={styles.srOnly}>{p.name} — </span>
                   {p.line1}
                   <span className={i % 2 === 0 ? styles.accent : styles.accentR}>{p.accent}</span>
                 </h2>
@@ -275,13 +276,13 @@ export default function TecFastPage() {
               Teams we build <span className={styles.accentR}>for &amp; with.</span>
             </h2>
           </div>
-          <p className={styles.instNote}>Operators, platforms and institutions our systems are built for, deployed with, or recognised by.</p>
+          <p className={styles.instNote}>Operators, platforms and institutions our systems are built for, deployed with or recognised by.</p>
         </Reveal>
         <Reveal>
           <div className={styles.instStrip}>
             {INSTITUTIONS.map((it) => (
               <div key={it.name} className={styles.instItem}>
-                <span className={`${styles.instLogo} ${it.emblem ? styles.emblem : ''}`}><img src={it.logo} alt={it.name} loading="lazy" /></span>
+                <span className={`${styles.instLogo} ${it.emblem ? styles.emblem : ''}`}><img src={it.logo} alt="" loading="lazy" /></span>
                 <span className={styles.instCap}>
                   <span className={styles.instName}>{it.name}</span>
                   <span className={styles.instRole}>{it.role}</span>
@@ -292,16 +293,33 @@ export default function TecFastPage() {
         </Reveal>
       </section>
 
-      {/* ---- Studio (owner-supplied placeholder) ---- */}
+      {/* ---- Studio ---- */}
       <section id="studio" className={`${styles.container} ${styles.section}`}>
         <Reveal className={styles.sectionHead}>
           <span className={styles.eyebrow}>The studio</span>
-          <h2 className={styles.sectionIntroTitle} style={{ marginTop: 16 }}>The stories <span className={styles.accent}>behind the work.</span></h2>
+          <h2 className={styles.sectionIntroTitle} style={{ marginTop: 16 }}>Who’s behind <span className={styles.accent}>the work.</span></h2>
         </Reveal>
         <Reveal>
-          <div className={styles.placeholder}>
-            <h3>Studio &amp; stories go here</h3>
-            <p>Founders (Husayn Gokal · clients &amp; engineering, Musab Bin Umair · business &amp; growth) and the stories behind the builds — send the detail and I’ll lay it out.</p>
+          <div className={styles.studioGrid}>
+            <p className={styles.studioLead}>
+              TecFast Ventures is a software studio that designs, builds and runs compliance-grade software and AI for teams in regulated industries. Founded in 2025, we work as a small senior team — close to the people who use what we ship, and accountable for keeping it running.
+            </p>
+            <div className={styles.founders}>
+              <div className={styles.founder}>
+                <span className={styles.founderInitial} aria-hidden>HG</span>
+                <div>
+                  <div className={styles.founderName}>Husayn Gokal</div>
+                  <div className={styles.founderRole}>Clients &amp; engineering</div>
+                </div>
+              </div>
+              <div className={styles.founder}>
+                <span className={styles.founderInitial} aria-hidden>MU</span>
+                <div>
+                  <div className={styles.founderName}>Musab Bin Umair</div>
+                  <div className={styles.founderRole}>Business &amp; growth</div>
+                </div>
+              </div>
+            </div>
           </div>
         </Reveal>
       </section>
@@ -317,7 +335,7 @@ export default function TecFastPage() {
         <Reveal>
           <div className={styles.recoGrid}>
             <div className={styles.recoItem}>
-              <span className={styles.recoLogo}><img src={`${BRAND}/alibaba-cloud.png`} alt="Alibaba Cloud" /></span>
+              <span className={styles.recoLogo}><img src={`${BRAND}/alibaba-cloud.png`} alt="" /></span>
               <div className={styles.recoKind}>1st place</div>
               <div className={styles.recoHead}>Alibaba Cloud Hackathon</div>
               <div className={styles.recoYear}>2025</div>

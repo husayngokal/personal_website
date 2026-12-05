@@ -92,14 +92,14 @@ export function HeroShowcase() {
       </div>
 
       {/* project logo strip — switches the active project */}
-      <div className={styles.logoStrip} role="tablist" aria-label="Applications">
+      <div className={styles.logoStrip} role="group" aria-label="Choose an application to preview">
         {APPS.map((a, i) => (
           <button
             key={a.key}
             type="button"
             className={`${styles.logoItem} ${i === idx ? styles.on : ''}`}
-            role="tab"
-            aria-selected={i === idx}
+            aria-pressed={i === idx}
+            aria-label={`Show ${a.name}`}
             onClick={() => setIdx(i)}
           >
             <LogoChip app={a} cls={styles.li} />
