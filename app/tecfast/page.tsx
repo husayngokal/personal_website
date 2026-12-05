@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Reveal } from '@/components/tecfast/Reveal';
-import { TfLogo } from '@/components/tecfast/TfLogo';
+import { Booster } from '@/components/tecfast/Booster';
 import { MotionToggle } from '@/components/tecfast/MotionToggle';
 import { IconArrowRight } from '@/components/tecfast/marks';
 import styles from './tecfast.module.css';
@@ -77,6 +77,18 @@ const FEATURES = [
     chips: ['Go', 'IMEI / customs', 'Mobile money', 'FR / EN', 'Demonstrator'],
     link: { kind: 'live' as const, href: 'https://mpie.husayngokal.com', label: 'mpie.husayngokal.com' },
   },
+  {
+    key: 'kedge',
+    logo: `${BRAND}/kedge.png`,
+    name: 'Kedge',
+    cat: 'Spread-mooring analysis',
+    status: 'build' as const,
+    shot: '/tecfast/shots/kedge.webp' as string | null,
+    blurb:
+      'A quasi-static spread-mooring analysis workbench: a catenary line solver, vessel equilibrium under combined wind, current and waves, per-line tensions and safety factors to API RP 2SK, intact and one-line-damaged conditions, a 360° capability rose, and one-click MWS report export. Built in-house to replace costly per-seat incumbent tools the team used to licence.',
+    chips: ['React', 'Catenary solver', 'API RP 2SK', 'Windows app'],
+    link: { kind: 'request' as const },
+  },
 ];
 
 /* Secondary grid — more from the studio. */
@@ -90,17 +102,6 @@ const MINI = [
     shot: '/tecfast/shots/endorsements.webp' as string | null,
     blurb:
       'Automates seafarer certificate-of-competency endorsements for a flag-State registry. A local PII shield masks personal data before anything reaches a model and restores it after, so names and document numbers never leave the perimeter.',
-    link: { kind: 'request' as const },
-  },
-  {
-    key: 'kedge',
-    logo: `${BRAND}/kedge.png`,
-    name: 'Kedge',
-    cat: 'Mooring & jack-up analysis',
-    status: 'build' as const,
-    shot: null as string | null,
-    blurb:
-      'An in-house mooring-restraint and jack-up site-assessment workbench for the surveyors who use it daily — built to replace costly per-seat incumbent tools with something the team owns and can extend.',
     link: { kind: 'request' as const },
   },
   {
@@ -142,6 +143,18 @@ const LIVE = [
     blurb:
       'A production marketing site for a yacht-survey practice: the same content-managed, multilingual foundation, tuned to its own brand and audience.',
     chips: ['Next.js', 'Payload CMS', 'Multilingual', 'CMS'],
+  },
+  {
+    key: 'fujairah',
+    logo: `${BRAND}/fujairah.png`,
+    name: 'Ship Surveyors Fujairah',
+    cat: 'Production marketing site',
+    host: 'shipsurveyorsfujairah.com',
+    href: 'https://shipsurveyorsfujairah.com',
+    shot: '/tecfast/shots/fujairah.webp',
+    blurb:
+      'An independent marine-surveying practice in Fujairah, UAE — a fast, content-managed site covering cargo, hull, bunker and offshore survey services for P&I clubs and vessel owners.',
+    chips: ['Next.js', 'Marketing', 'UAE', 'CMS'],
   },
 ];
 
@@ -211,7 +224,6 @@ export default function TecFastPage() {
       <div className={styles.navTop}>
         <nav className={styles.nav} aria-label="TecFast Ventures">
           <Link href="/tecfast" className={styles.brand} aria-label="TecFast Ventures — home">
-            <TfLogo className={styles.brandGlyph} />
             <span className={styles.brandText}>
               TecFast Ventures <span className={styles.liveDot} aria-hidden />
             </span>
@@ -374,15 +386,21 @@ export default function TecFastPage() {
                     <WorkLink link={f.link} />
                   </div>
                 </div>
-                <div className={styles.featureMedia}>
-                  <div className={styles.mediaBar}>
-                    <span className={styles.mediaDot} /><span className={styles.mediaDot} /><span className={styles.mediaDot} />
+                <div className={styles.mediaFloat}>
+                  <div className={styles.mediaTilt}>
+                    <div className={styles.featureMedia}>
+                      <div className={styles.mediaBar}>
+                        <span className={styles.mediaDot} /><span className={styles.mediaDot} /><span className={styles.mediaDot} />
+                      </div>
+                      {f.shot ? (
+                        <img className={styles.mediaShot} src={f.shot} alt={`${f.name} — product screenshot`} loading="lazy" />
+                      ) : (
+                        <div className={styles.mediaPoster}>{f.name} · screenshot on the way</div>
+                      )}
+                    </div>
+                    <Booster className={styles.boosterL} />
+                    <Booster className={styles.boosterR} />
                   </div>
-                  {f.shot ? (
-                    <img className={styles.mediaShot} src={f.shot} alt={`${f.name} — product screenshot`} loading="lazy" />
-                  ) : (
-                    <div className={styles.mediaPoster}>{f.name} · screenshot on the way</div>
-                  )}
                 </div>
               </article>
             </Reveal>
@@ -396,7 +414,7 @@ export default function TecFastPage() {
               More from the studio
             </h3>
           </Reveal>
-          <div className={`${styles.grid} ${styles.grid3}`}>
+          <div className={`${styles.grid} ${styles.grid2}`}>
             {MINI.map((m) => (
               <Reveal key={m.key}>
                 <article className={styles.miniCard}>
@@ -543,7 +561,6 @@ export default function TecFastPage() {
           <div className={styles.footerInner}>
             <div className={styles.footerBrand}>
               <span className={styles.brand}>
-                <TfLogo className={styles.brandGlyph} />
                 <span className={styles.brandText}>TecFast Ventures</span>
               </span>
               <p className={styles.footerTagline}>

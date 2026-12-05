@@ -183,7 +183,7 @@
   box-shadow: var(--tf-shadow);
 }
 .brand { display: inline-flex; align-items: center; gap: 11px; }
-.brandGlyph { width: 30px; height: 30px; flex: none; display: block; }
+.brandGlyph { height: 30px; width: auto; flex: none; display: block; color: var(--tf-ink); }
 .brandText {
   display: inline-flex;
   align-items: center;
@@ -569,14 +569,55 @@
 .status.live::before { background: var(--tf-blue); }
 .status.build::before { background: var(--tf-faint); }
 
-/* media / screenshot frame */
+/* media / screenshot frame — tilted, floating, straightens on hover ------
+   Amir-style: the tile rests at a slight angle and gently bobs, with a soft
+   shadow beneath (the .mediaFloat bob and the .mediaTilt angle are on
+   separate elements so the two transforms never fight). Rockets ride the
+   two ends. Hovering the feature squares the tile up and lifts it. */
+.mediaFloat {
+  position: relative;
+  animation: tfBob 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+.feature.flip .mediaFloat { animation-delay: -3.25s; }
+.mediaTilt {
+  position: relative;
+  transform: perspective(1600px) rotateY(-20deg) rotateX(6deg);
+  transform-origin: center;
+  transition: transform 640ms var(--tf-ease);
+}
+.feature.flip .mediaTilt { transform: perspective(1600px) rotateY(20deg) rotateX(6deg); }
+.feature:hover .mediaTilt { transform: perspective(1600px) rotateY(0deg) rotateX(0deg) scale(1.02); }
+.feature:hover .mediaFloat { animation-play-state: paused; }
+
+/* realistic thruster boosters firing from the two bottom corners.
+   `rotate`/`scale` are set as independent properties so the flicker never
+   fights the tile's 3D transform. transform-origin sits at the nozzle. */
+.boosterL, .boosterR {
+  position: absolute;
+  top: calc(100% - 18px);        /* nozzle tucks just under the tile edge */
+  width: 62px;
+  height: 182px;
+  z-index: 1;                     /* behind the frame (z 2) so the lip hides */
+  pointer-events: none;
+  transform-origin: 50% 6%;
+  animation: tfThrust 190ms steps(3, end) infinite;
+  will-change: scale, opacity;
+}
+.boosterL { left: 9%; rotate: 6deg; }
+.boosterR { right: 9%; rotate: -6deg; animation-delay: -95ms; }
+
 .featureMedia {
+  position: relative;
+  z-index: 2;
   border-radius: var(--tf-radius);
   overflow: hidden;
   border: 1px solid var(--tf-line);
   background: var(--tf-paper-2);
-  box-shadow: 0 20px 44px -30px rgba(21,36,59,0.4);
+  box-shadow: 0 26px 50px -26px rgba(21,36,59,0.45), 0 2px 0 rgba(21,36,59,0.04);
+  transition: box-shadow 560ms var(--tf-ease);
 }
+.feature:hover .featureMedia { box-shadow: 0 40px 70px -30px rgba(21,36,59,0.5); }
 .mediaBar {
   display: flex; align-items: center; gap: 6px;
   padding: 9px 12px; border-bottom: 1px solid var(--tf-line); background: var(--tf-paper);
@@ -632,7 +673,7 @@
 .miniFoot { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
 
 /* ---- Shipped & live ------------------------------------------------ */
-.liveList { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.liveList { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
 .liveCard {
   display: flex;
   flex-direction: column;
@@ -804,6 +845,15 @@
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-10px); }
 }
+@keyframes tfBob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-11px); }
+}
+@keyframes tfThrust {
+  0%   { scale: 1 1;      opacity: 0.9; }
+  50%  { scale: 1.05 0.9; opacity: 1; }
+  100% { scale: 0.97 1.04; opacity: 0.85; }
+}
 @keyframes tfMarquee {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
@@ -813,7 +863,10 @@
 :global(html[data-tf-paused]) .comet,
 :global(html[data-tf-paused]) .ftag,
 :global(html[data-tf-paused]) .liveDot,
-:global(html[data-tf-paused]) .marqueeTrack {
+:global(html[data-tf-paused]) .marqueeTrack,
+:global(html[data-tf-paused]) .mediaFloat,
+:global(html[data-tf-paused]) .boosterL,
+:global(html[data-tf-paused]) .boosterR {
   animation-play-state: paused !important;
 }
 
@@ -845,7 +898,7 @@
 
 /* ---- Reduced motion: keep the brand, drop the movement ------------- */
 @media (prefers-reduced-motion: reduce) {
-  .comet, .ftag, .liveDot, .marqueeTrack { animation: none !important; }
+  .comet, .ftag, .liveDot, .marqueeTrack, .mediaFloat, .boosterL, .boosterR { animation: none !important; }
   .comet { offset-distance: 86%; opacity: 1; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .feature, .miniCard, .liveCard, .btnPrimary, .btnGhost, .pill, .arrow, .card3d { transition: none; }
