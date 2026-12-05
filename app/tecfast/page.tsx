@@ -47,7 +47,7 @@ const FEATURES = [
     name: 'Datum',
     cat: 'Marine survey platform',
     status: 'build' as const,
-    shot: null as string | null,
+    shot: '/tecfast/shots/datum.webp' as string | null,
     blurb:
       'A multi-tenant platform for marine warranty and casualty surveyors: job intake, structured field capture on site, and clean report generation in one place. Strict per-tenant data isolation at the database layer so each firm’s work stays its own.',
     chips: ['Next.js', 'Postgres RLS', 'Multi-tenant', 'Field capture'],
@@ -87,6 +87,7 @@ const MINI = [
     name: 'ADOMS Endorsements',
     cat: 'Flag-State certificate AI',
     status: 'build' as const,
+    shot: '/tecfast/shots/endorsements.webp' as string | null,
     blurb:
       'Automates seafarer certificate-of-competency endorsements for a flag-State registry. A local PII shield masks personal data before anything reaches a model and restores it after, so names and document numbers never leave the perimeter.',
     link: { kind: 'request' as const },
@@ -97,6 +98,7 @@ const MINI = [
     name: 'Kedge',
     cat: 'Mooring & jack-up analysis',
     status: 'build' as const,
+    shot: null as string | null,
     blurb:
       'An in-house mooring-restraint and jack-up site-assessment workbench for the surveyors who use it daily — built to replace costly per-seat incumbent tools with something the team owns and can extend.',
     link: { kind: 'request' as const },
@@ -108,6 +110,7 @@ const MINI = [
     name: 'Risk Matrix Portal',
     cat: 'On-prem risk assessment',
     status: 'build' as const,
+    shot: '/tecfast/shots/risk.webp' as string | null,
     blurb:
       'A risk-matrix scoring and assessment portal deployed on-premise: structured inputs, weighted scoring, and a clear read on where exposure sits — running inside the organisation’s own network.',
     link: { kind: 'request' as const },
@@ -123,6 +126,7 @@ const LIVE = [
     cat: 'Multilingual production site',
     host: 'constellationms.com',
     href: 'https://constellationms.com',
+    shot: '/tecfast/shots/constellation.webp',
     blurb:
       'A multilingual marketing and services site in production — content-managed, fast, and built to run in several languages including right-to-left.',
     chips: ['Next.js', 'Payload CMS', '5 languages', 'RTL'],
@@ -134,6 +138,7 @@ const LIVE = [
     cat: 'Multilingual production site',
     host: 'theyachtsurveyors.com',
     href: 'https://theyachtsurveyors.com',
+    shot: '/tecfast/shots/yacht.webp',
     blurb:
       'A production marketing site for a yacht-survey practice: the same content-managed, multilingual foundation, tuned to its own brand and audience.',
     chips: ['Next.js', 'Payload CMS', 'Multilingual', 'CMS'],
@@ -395,6 +400,11 @@ export default function TecFastPage() {
             {MINI.map((m) => (
               <Reveal key={m.key}>
                 <article className={styles.miniCard}>
+                  {m.shot && (
+                    <div className={styles.cardShot}>
+                      <img src={m.shot} alt={`${m.name} — screenshot`} loading="lazy" />
+                    </div>
+                  )}
                   <div className={styles.miniHead}>
                     <span className={styles.logoChip}>
                       {m.logo
@@ -432,13 +442,20 @@ export default function TecFastPage() {
           {LIVE.map((l) => (
             <Reveal key={l.key}>
               <a className={styles.liveCard} href={l.href} target="_blank" rel="noopener noreferrer">
-                <span className={styles.siteLogo}><img src={l.logo} alt={`${l.name} logo`} /></span>
-                <div>
-                  <div className={styles.featureName} style={{ fontSize: 20 }}>{l.name}</div>
-                  <div className={styles.liveHost}>{l.host} ↗</div>
-                  <p className={styles.miniBlurb} style={{ marginTop: 10 }}>{l.blurb}</p>
-                  <div className={styles.featureMeta} style={{ marginTop: 16 }}>
-                    {l.chips.map((c) => <span key={c} className={styles.chip}>{c}</span>)}
+                {l.shot && (
+                  <div className={styles.cardShot}>
+                    <img src={l.shot} alt={`${l.name} — live site`} loading="lazy" />
+                  </div>
+                )}
+                <div className={styles.liveRow}>
+                  <span className={styles.siteLogo}><img src={l.logo} alt={`${l.name} logo`} /></span>
+                  <div>
+                    <div className={styles.featureName} style={{ fontSize: 20 }}>{l.name}</div>
+                    <div className={styles.liveHost}>{l.host} ↗</div>
+                    <p className={styles.miniBlurb} style={{ marginTop: 10 }}>{l.blurb}</p>
+                    <div className={styles.featureMeta} style={{ marginTop: 16 }}>
+                      {l.chips.map((c) => <span key={c} className={styles.chip}>{c}</span>)}
+                    </div>
                   </div>
                 </div>
               </a>

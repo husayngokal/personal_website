@@ -612,6 +612,19 @@
   transition: transform 260ms var(--tf-ease), box-shadow 260ms var(--tf-ease), border-color 260ms var(--tf-ease);
 }
 .miniCard:hover { transform: translateY(-4px); box-shadow: var(--tf-shadow-lift); border-color: var(--tf-line-2); }
+/* Screenshot thumbnail used atop mini + live cards. */
+.cardShot {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--tf-line);
+  background: var(--tf-paper-2);
+  margin-bottom: 20px;
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 12px 28px -22px rgba(21,36,59,0.5);
+}
+.cardShot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+
 .miniHead { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
 .miniName { font-size: 19px; font-weight: 700; letter-spacing: -0.015em; }
 .miniCat { font-family: var(--tf-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tf-faint); margin-top: 2px; }
@@ -621,10 +634,8 @@
 /* ---- Shipped & live ------------------------------------------------ */
 .liveList { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .liveCard {
-  display: grid;
-  grid-template-columns: 54px 1fr;
-  gap: 18px;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
   padding: 26px;
   border: 1px solid var(--tf-line);
   border-radius: var(--tf-radius-lg);
@@ -633,6 +644,7 @@
   transition: transform 220ms var(--tf-ease), box-shadow 220ms var(--tf-ease);
 }
 .liveCard:hover { transform: translateY(-3px); box-shadow: var(--tf-shadow-lift); }
+.liveRow { display: grid; grid-template-columns: 54px 1fr; gap: 18px; align-items: start; }
 .siteLogo {
   width: 54px; height: 54px; border-radius: 13px;
   display: grid; place-items: center;
