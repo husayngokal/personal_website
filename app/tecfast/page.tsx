@@ -160,18 +160,18 @@ const FOUNDERS = [
   {
     initials: 'HG',
     name: 'Husayn Gokal',
-    role: 'Engineering & AI',
+    role: 'Clients & engineering',
     alt: false,
-    bio: 'Builds across software, AI and security, with a focus on maritime-grade systems — survey platforms, flag-State AI, and the agent tooling underneath them. Writes and ships in the open at husayngokal.com.',
+    bio: 'Leads the client and project side — scoping each build, writing the software, and shipping it. Works hands-on across maritime-grade systems, AI and security, and ships in the open at husayngokal.com.',
     flag: null as string | null,
   },
   {
     initials: 'M',
     name: 'Musab',
-    role: 'Delivery & business',
+    role: 'Business & growth',
     alt: true,
-    bio: 'Co-founder and long-time collaborator. Runs delivery, client relationships and the commercial side so the engineering stays focused.',
-    flag: 'Placeholder bio — send the real details to replace this.',
+    bio: 'Leads the business side — bringing in the work, running the commercial and partner relationships, and keeping the pipeline moving so the engineering can stay on the build.',
+    flag: null,
   },
 ];
 
