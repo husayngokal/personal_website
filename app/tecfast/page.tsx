@@ -23,28 +23,28 @@ const SHOTS = '/tecfast/shots';
 
 type Link2 = { kind: 'live'; href: string; label: string } | { kind: 'request' };
 type Project = {
-  key: string; logo: string; logoClass?: 'tall' | 'wide'; line1: string; accent: string;
+  key: string; name: string; logo: string; markClass?: 'seal'; line1: string; accent: string;
   cat: string; status: 'live' | 'build'; blurb: string; chips: string[]; link: Link2;
-  shot: string; thumbs: string[];
+  shot: string; thumbs: string[]; fit?: 'cover' | 'natural';
 };
 
 const PROJECTS: Project[] = [
   {
-    key: 'datum', logo: `${BRAND}/datum.png`, line1: 'Every survey.', accent: 'One system.',
+    key: 'datum', name: 'Datum', logo: `${BRAND}/datum.png`, line1: 'Every survey.', accent: 'One system.',
     cat: 'Marine survey platform', status: 'build',
     blurb: 'A multi-tenant platform for marine warranty and casualty surveyors — job intake, structured field capture on site, and clean report generation in one place, with strict per-tenant data isolation so each firm’s work stays its own.',
     chips: ['Next.js', 'Postgres RLS', 'Multi-tenant', 'AI reports'], link: { kind: 'request' },
     shot: `${SHOTS}/datum.webp`, thumbs: [],
   },
   {
-    key: 'slipwise', logo: `${BRAND}/slipwise/slipwise-mark.png`, line1: 'War-risk cover.', accent: 'Bound faster.',
+    key: 'slipwise', name: 'Slipwise', logo: `${BRAND}/slipwise/slipwise-mark.png`, line1: 'War-risk cover.', accent: 'Bound faster.',
     cat: 'Marine war-risk underwriting', status: 'build',
     blurb: 'A quote-to-bind workflow for marine war, strikes and political-risk cover — structured submissions, voyage war-zones, rating and documents, with an AI agent assisting the underwriter. A spreadsheet-and-email process becomes one auditable pipeline.',
     chips: ['NestJS', 'TypeScript', 'AI agent', 'Underwriting'], link: { kind: 'request' },
     shot: `${SHOTS}/slipwise.webp`, thumbs: [`${SHOTS}/slipwise-amphitrite.webp`],
   },
   {
-    key: 'mpie', logo: `${BRAND}/mali-seal.png`, logoClass: 'tall', line1: 'Every device.', accent: 'Declared & cleared.',
+    key: 'mpie', name: 'MPIE', logo: `${BRAND}/mali-seal.png`, markClass: 'seal', line1: 'Every device.', accent: 'Declared & cleared.',
     cat: 'Customs enforcement — demonstrator', status: 'live',
     blurb: 'A mobile-phone import-duty enforcement platform — public IMEI lookup, device declaration and mobile-money payment, and a customs console for census, fraud, enforcement and compliance. A bilingual (FR / EN) stage-one demonstrator on simulated data.',
     chips: ['Go', 'IMEI / customs', 'Mobile money', 'FR / EN'],
@@ -52,25 +52,25 @@ const PROJECTS: Project[] = [
     shot: `${SHOTS}/mpie.webp`, thumbs: [`${SHOTS}/mpie-lookup.webp`, `${SHOTS}/mpie-pay.webp`],
   },
   {
-    key: 'kedge', logo: `${BRAND}/kedge.png`, line1: 'Mooring analysis.', accent: 'In-house.',
+    key: 'kedge', name: 'Kedge', logo: `${BRAND}/kedge.png`, line1: 'Mooring analysis.', accent: 'In-house.',
     cat: 'Spread-mooring analysis', status: 'build',
     blurb: 'A quasi-static spread-mooring workbench — a catenary solver, vessel equilibrium under wind, current and waves, per-line tensions and safety factors to API RP 2SK, intact and damaged conditions, a 360° capability rose and one-click report export. Built to replace costly per-seat incumbent tools.',
     chips: ['React', 'Catenary solver', 'API RP 2SK', 'Windows app'], link: { kind: 'request' },
     shot: `${SHOTS}/kedge.webp`, thumbs: [`${SHOTS}/kedge-rose.webp`, `${SHOTS}/kedge-report.webp`],
   },
   {
-    key: 'endorsements', logo: `${BRAND}/adoms-registry.png`, logoClass: 'wide', line1: 'Seafarer endorsements.', accent: 'Filed for you.',
+    key: 'endorsements', name: 'Endorsements', logo: `${BRAND}/adoms-flag.png`, markClass: 'seal', line1: 'Seafarer endorsements.', accent: 'Filed for you.',
     cat: 'Flag-State certificate AI', status: 'build',
     blurb: 'Automates seafarer certificate-of-competency endorsements for a flag-State registry. A local PII shield masks personal data before anything reaches a model and restores it after, so names and document numbers never leave the perimeter.',
     chips: ['AI agent', 'Local PII shield', 'Flag-State', 'Workflow'], link: { kind: 'request' },
     shot: `${SHOTS}/endorsements.webp`, thumbs: [],
   },
   {
-    key: 'risk', logo: `${BRAND}/adoms-coat.png`, logoClass: 'tall', line1: 'Pre-registration risk.', accent: 'Scored in minutes.',
+    key: 'risk', name: 'Risk Matrix', logo: `${BRAND}/adoms-coat.png`, markClass: 'seal', line1: 'Pre-registration risk.', accent: 'Scored in minutes.',
     cat: 'On-prem due-diligence', status: 'build',
     blurb: 'A risk-matrix portal for vessel pre-registration due diligence — EQUASIS, UN / UK / US / EU sanctions and shadow-fleet checks, weighted scoring and an AI OSINT sanity check — running on-premise inside the organisation’s own network.',
     chips: ['On-prem', 'Sanctions screening', 'AI OSINT', 'Scoring'], link: { kind: 'request' },
-    shot: `${SHOTS}/risk.webp`, thumbs: [],
+    shot: `${SHOTS}/risk.webp`, thumbs: [], fit: 'natural',
   },
 ];
 
@@ -201,33 +201,40 @@ export default function TecFastPage() {
       {/* ---- Per-project sections ---- */}
       {PROJECTS.map((p, i) => (
         <section key={p.key} className={`${styles.container} ${styles.project}`}>
-          <div className={styles.projHead}>
-            <Reveal>
-              <div className={`${styles.projLogo} ${p.logoClass ? styles[p.logoClass] : ''}`}>
-                <img src={p.logo} alt={`${p.key} logo`} />
-              </div>
-              <div className={styles.projIndex}>
-                <span className={styles.num}>{String(i + 1).padStart(2, '0')}</span> · {p.cat}
-              </div>
-              <h2 className={styles.projTitle}>
-                {p.line1}
-                <span className={i % 2 === 0 ? styles.accent : styles.accentR}>{p.accent}</span>
-              </h2>
-            </Reveal>
-            <Reveal className={styles.projHeadR} delay={80}>
-              <p className={styles.projBlurb} style={{ marginTop: 0 }}>{p.blurb}</p>
-              <div className={styles.projMeta}>
-                {p.chips.map((c) => <span key={c} className={styles.chip}>{c}</span>)}
-              </div>
-              <div className={styles.projLinks}>
-                <StatusTag status={p.status} />
-                <WorkLink link={p.link} />
-              </div>
-            </Reveal>
+          <div className={`${styles.projRow} ${i % 2 === 1 ? styles.projReverse : ''}`}>
+            {/* Left: logo-dominant copy */}
+            <div className={styles.projCopy}>
+              <Reveal>
+                <div className={styles.projLockup}>
+                  <span className={`${styles.projMark} ${p.markClass ? styles.seal : ''}`}>
+                    <img src={p.logo} alt="" aria-hidden />
+                  </span>
+                  <span className={styles.projWord}>{p.name}</span>
+                </div>
+                <div className={styles.projIndex}>
+                  <span className={styles.num}>{String(i + 1).padStart(2, '0')}</span> · {p.cat}
+                </div>
+                <h2 className={styles.projTitle}>
+                  {p.line1}
+                  <span className={i % 2 === 0 ? styles.accent : styles.accentR}>{p.accent}</span>
+                </h2>
+                <p className={styles.projBlurb}>{p.blurb}</p>
+                <div className={styles.projMeta}>
+                  {p.chips.map((c) => <span key={c} className={styles.chip}>{c}</span>)}
+                </div>
+                <div className={styles.projLinks}>
+                  <StatusTag status={p.status} />
+                  <WorkLink link={p.link} />
+                </div>
+              </Reveal>
+            </div>
+            {/* Right: contained gallery */}
+            <div className={styles.projViz}>
+              <Reveal delay={100}>
+                <ProjectGallery images={[p.shot, ...p.thumbs]} alt={`${p.name} — ${p.line1} ${p.accent}`} fit={p.fit} />
+              </Reveal>
+            </div>
           </div>
-          <Reveal delay={120}>
-            <ProjectGallery images={[p.shot, ...p.thumbs]} alt={`${p.line1} ${p.accent}`} />
-          </Reveal>
         </section>
       ))}
 

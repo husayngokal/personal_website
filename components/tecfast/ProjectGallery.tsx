@@ -5,11 +5,25 @@ import styles from '@/app/tecfast/tecfast.module.css';
 import { IconArrowRight } from './marks';
 
 /*
- * Big, readable per-project image gallery. Every image is shown at the same
- * full frame size and flipped through horizontally (arrows + dots), instead of
- * a main shot plus tiny thumbnails. One image = no controls.
+ * Contained per-project image gallery. Sits in the right column of a project
+ * block (not full-bleed). Every image is shown in the same fixed frame and
+ * flipped horizontally (arrows + dots), so the set reads as one surface.
+ *
+ *   fit="cover"   (default) — fixed 3:2 frame, cover-top. Smooth flips across a
+ *                 set whose aspect ratios differ slightly (dashboards).
+ *   fit="natural" — no fixed aspect; the image shows at its natural height.
+ *                 For a single tall portrait (e.g. a full vertical flow) so
+ *                 nothing is cropped.
  */
-export function ProjectGallery({ images, alt }: { images: string[]; alt: string }) {
+export function ProjectGallery({
+  images,
+  alt,
+  fit = 'cover',
+}: {
+  images: string[];
+  alt: string;
+  fit?: 'cover' | 'natural';
+}) {
   const [idx, setIdx] = useState(0);
   const n = images.length;
   const go = (d: number) => setIdx((i) => ((i + d) % n + n) % n);
@@ -21,7 +35,7 @@ export function ProjectGallery({ images, alt }: { images: string[]; alt: string 
           <span className={styles.projFrameDot} /><span className={styles.projFrameDot} /><span className={styles.projFrameDot} />
           {n > 1 && <span className={styles.gCount}>{idx + 1} / {n}</span>}
         </div>
-        <div className={styles.gShotWrap}>
+        <div className={`${styles.gShotWrap} ${fit === 'natural' ? styles.gNatural : ''}`}>
           <div className={styles.gShot} key={idx}>
             <img src={images[idx]} alt={alt} loading="lazy" />
           </div>
@@ -36,18 +50,18 @@ export function ProjectGallery({ images, alt }: { images: string[]; alt: string 
                 key={i}
                 type="button"
                 className={`${styles.gDot} ${i === idx ? styles.gDotOn : ''}`}
-                aria-label={`Image ${i + 1}`}
+                aria-label={`Image ${i + 1} of ${n}`}
                 aria-current={i === idx}
                 onClick={() => setIdx(i)}
               />
             ))}
           </div>
           <div className={styles.gArrows}>
-            <button type="button" className={styles.navArrow} aria-label="Previous image" onClick={() => go(-1)}>
-              <IconArrowRight width={16} height={16} style={{ transform: 'rotate(180deg)' }} />
+            <button type="button" className={styles.navArrowSm} aria-label="Previous image" onClick={() => go(-1)}>
+              <IconArrowRight width={15} height={15} style={{ transform: 'rotate(180deg)' }} />
             </button>
-            <button type="button" className={styles.navArrow} aria-label="Next image" onClick={() => go(1)}>
-              <IconArrowRight width={16} height={16} />
+            <button type="button" className={styles.navArrowSm} aria-label="Next image" onClick={() => go(1)}>
+              <IconArrowRight width={15} height={15} />
             </button>
           </div>
         </div>
