@@ -85,9 +85,9 @@ const MORE = [
 /* Real relationships only: operators we build for, and the platform we won on.
    Distinct brands only — Fujairah runs under Constellation's own mark, so it
    stays in "More projects" rather than doubling the logo here. */
-const INSTITUTIONS = [
-  { name: 'Alibaba Cloud', role: 'Hackathon · 1st place', logo: `${BRAND}/alibaba-cloud.png` },
-  { name: 'Constellation Marine', role: 'Survey & inspection group', logo: `${BRAND}/constellation.png` },
+const INSTITUTIONS: { name: string; role: string; logo: string; emblem?: boolean }[] = [
+  { name: 'Alibaba Cloud', role: 'Cloud platform', logo: `${BRAND}/alibaba-cloud.png` },
+  { name: 'Constellation Marine', role: 'Survey & inspection group', logo: `${BRAND}/constellation.png`, emblem: true },
   { name: 'The Yacht Surveyors', role: 'Yacht condition surveys', logo: `${BRAND}/yacht.png` },
   { name: 'ADOMS', role: 'Flag-State registry', logo: `${BRAND}/adoms-wordmark.png` },
 ];
@@ -137,7 +137,7 @@ export default function TecFastPage() {
         <div className={styles.hero}>
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
-              <Reveal><span className={styles.eyebrow}>Maritime-grade software &amp; AI · Est. 2025</span></Reveal>
+              <Reveal><span className={`${styles.eyebrow} ${styles.red}`}>Maritime-grade software &amp; AI · Est. 2025</span></Reveal>
               <Reveal delay={60}>
                 <h1 className={styles.heroTitle}>
                   Maritime software.
@@ -152,7 +152,7 @@ export default function TecFastPage() {
               <Reveal delay={180}>
                 <div className={styles.heroCtas}>
                   <a href="#work" className={styles.btnPrimary}>See the work <IconArrowRight className={styles.arrow} width={15} height={15} /></a>
-                  <a href="#contact" className={styles.btnGhost}>Start a project</a>
+                  <a href="#contact" className={styles.btnIgnite}>Start a project <IconArrowRight className={styles.arrow} width={15} height={15} /></a>
                 </div>
               </Reveal>
               <Reveal delay={240}>
@@ -271,8 +271,11 @@ export default function TecFastPage() {
           <div className={styles.instStrip}>
             {INSTITUTIONS.map((it) => (
               <div key={it.name} className={styles.instItem}>
-                <span className={styles.instLogo}><img src={it.logo} alt={it.name} loading="lazy" /></span>
-                <span className={styles.instLabel}>{it.name}<br />{it.role}</span>
+                <span className={`${styles.instLogo} ${it.emblem ? styles.emblem : ''}`}><img src={it.logo} alt={it.name} loading="lazy" /></span>
+                <span className={styles.instCap}>
+                  <span className={styles.instName}>{it.name}</span>
+                  <span className={styles.instRole}>{it.role}</span>
+                </span>
               </div>
             ))}
           </div>
@@ -290,14 +293,13 @@ export default function TecFastPage() {
             <div className={styles.afGrid}>
               <div className={styles.afLeft}>
                 <span className={styles.afRibbon}>Alibaba Cloud Hackathon · 2025</span>
-                <div className={styles.afPlace}>1st <span className={styles.accentGrad}>place.</span></div>
-                <div className={styles.afTitle}>Alibaba Cloud Hackathon 2025</div>
+                <div className={styles.afPlace}>1st <span className={styles.accentR}>place.</span></div>
                 <div className={styles.afLogo}><img src={`${BRAND}/alibaba-cloud.png`} alt="Alibaba Cloud" /></div>
-                <p className={styles.afDesc}>First place at the 2025 Alibaba Cloud Hackathon — conceived, built and shipped on Alibaba Cloud under a hard deadline. A short write-up of what we built and the screenshots are on the way.</p>
+                <p className={styles.afDesc}>First place at the 2025 Alibaba Cloud Hackathon — conceived, built and shipped on Alibaba Cloud under a hard deadline.</p>
                 <div className={styles.afChips}>
-                  <span className={styles.chip}>Alibaba Cloud</span>
-                  <span className={styles.chip}>1st place</span>
-                  <span className={styles.chip}>2025</span>
+                  <span className={styles.chip}>Shipped on Alibaba Cloud</span>
+                  <span className={styles.chip}>Built under deadline</span>
+                  <span className={styles.chip}>Walkthrough on request</span>
                 </div>
               </div>
               <div className={styles.afRight}>

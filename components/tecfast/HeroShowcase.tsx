@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import styles from '@/app/tecfast/tecfast.module.css';
 import { IconArrowRight } from './marks';
 
@@ -23,7 +23,7 @@ function LogoChip({ app, cls }: { app: App; cls: string }) {
     <span className={cls}>
       {app.logo
         ? <img src={app.logo} alt="" />
-        : <span style={{ fontFamily: 'var(--tf-font-display)', fontWeight: 700, color: 'var(--tf-accent)', fontSize: 15 }}>{app.initials}</span>}
+        : <span className={styles.initials}>{app.initials}</span>}
     </span>
   );
 }
@@ -31,9 +31,6 @@ function LogoChip({ app, cls }: { app: App; cls: string }) {
 export function HeroShowcase() {
   const [idx, setIdx] = useState(0);
   const n = APPS.length;
-  // bump a key on each change so the shot replays its enter animation
-  const swapKey = useRef(0);
-  swapKey.current += 1;
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -54,22 +51,23 @@ export function HeroShowcase() {
       <div className={styles.stage} data-sp>
         <svg className={styles.stageOrbit} viewBox="0 0 680 540" aria-hidden>
           <ellipse className={styles.o1} cx="340" cy="270" rx="320" ry="180" transform="rotate(-16 340 270)" />
+          <ellipse className={styles.o3} cx="340" cy="270" rx="300" ry="140" transform="rotate(-8 340 270)" />
           <ellipse className={styles.o2} cx="340" cy="270" rx="240" ry="120" transform="rotate(-16 340 270)" />
         </svg>
 
         <div className={styles.floatCards}>
           <div className={`${styles.floatCard} ${styles.fcBack1}`} aria-hidden>
             <div className={styles.fcBar}><span className={styles.fcDot} /><span className={styles.fcDot} /><span className={styles.fcDot} /></div>
-            <div className={styles.fcShot}><div className={styles.fcSwapFade} key={`b1-${swapKey.current}`}><img src={b1.shot} alt="" /></div></div>
+            <div className={styles.fcShot}><div className={styles.fcSwapFade} key={`b1-${idx}`}><img src={b1.shot} alt="" /></div></div>
           </div>
           <div className={`${styles.floatCard} ${styles.fcBack2}`} aria-hidden>
             <div className={styles.fcBar}><span className={styles.fcDot} /><span className={styles.fcDot} /><span className={styles.fcDot} /></div>
-            <div className={styles.fcShot}><div className={styles.fcSwapFade} key={`b2-${swapKey.current}`}><img src={b2.shot} alt="" /></div></div>
+            <div className={styles.fcShot}><div className={styles.fcSwapFade} key={`b2-${idx}`}><img src={b2.shot} alt="" /></div></div>
           </div>
           <div className={`${styles.floatCard} ${styles.fcFront}`}>
             <div className={styles.fcBar}><span className={styles.fcDot} /><span className={styles.fcDot} /><span className={styles.fcDot} /></div>
             <div className={styles.fcShot}>
-              <div className={styles.fcSwap} key={`fr-${swapKey.current}`}>
+              <div className={styles.fcSwap} key={`fr-${idx}`}>
                 <img src={cur.shot} alt={`${cur.name} — ${cur.cat}`} />
               </div>
             </div>
