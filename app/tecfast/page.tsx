@@ -47,6 +47,7 @@ const FEATURES = [
     name: 'Datum',
     cat: 'Marine survey platform',
     status: 'build' as const,
+    shot: null as string | null,
     blurb:
       'A multi-tenant platform for marine warranty and casualty surveyors: job intake, structured field capture on site, and clean report generation in one place. Strict per-tenant data isolation at the database layer so each firm’s work stays its own.',
     chips: ['Next.js', 'Postgres RLS', 'Multi-tenant', 'Field capture'],
@@ -58,20 +59,22 @@ const FEATURES = [
     name: 'Slipwise',
     cat: 'Marine war-risk underwriting',
     status: 'build' as const,
+    shot: '/tecfast/shots/slipwise.webp',
     blurb:
-      'A quote-to-bind workflow for marine war, strikes and political-risk cover: structured submissions, rating, and the documents that come out the other side — turning a spreadsheet-and-email process into one auditable system.',
-    chips: ['NestJS', 'TypeScript', 'Underwriting', 'Workflow'],
+      'A quote-to-bind workflow for marine war, strikes and political-risk cover: structured submissions, voyage war-zones, rating, and the documents that come out the other side — turning a spreadsheet-and-email process into one auditable pipeline, with an AI agent assisting the underwriter.',
+    chips: ['NestJS', 'TypeScript', 'AI agent', 'Underwriting'],
     link: { kind: 'request' as const },
   },
   {
     key: 'mpie',
     logo: `${BRAND}/mpie.svg`,
     name: 'MPIE',
-    cat: 'Maritime registry — demonstrator',
+    cat: 'Customs enforcement — demonstrator',
     status: 'live' as const,
+    shot: '/tecfast/shots/mpie.webp',
     blurb:
-      'A vessel registry and inspection platform built as a working demonstrator on simulated data: registration, survey and inspection records, and the reporting a maritime administration needs. A reference build, not a live registry.',
-    chips: ['Go', 'Registry', 'Inspection', 'Demonstrator'],
+      'A mobile-phone import-duty enforcement platform: public IMEI lookup, device declaration and mobile-money payment, and a customs console for device census, fraud flags, enforcement and compliance. A bilingual (FR / EN) stage-one demonstrator on simulated data.',
+    chips: ['Go', 'IMEI / customs', 'Mobile money', 'FR / EN', 'Demonstrator'],
     link: { kind: 'live' as const, href: 'https://mpie.husayngokal.com', label: 'mpie.husayngokal.com' },
   },
 ];
@@ -370,7 +373,11 @@ export default function TecFastPage() {
                   <div className={styles.mediaBar}>
                     <span className={styles.mediaDot} /><span className={styles.mediaDot} /><span className={styles.mediaDot} />
                   </div>
-                  <div className={styles.mediaPoster}>{f.name} · screenshot on the way</div>
+                  {f.shot ? (
+                    <img className={styles.mediaShot} src={f.shot} alt={`${f.name} — product screenshot`} loading="lazy" />
+                  ) : (
+                    <div className={styles.mediaPoster}>{f.name} · screenshot on the way</div>
+                  )}
                 </div>
               </article>
             </Reveal>
