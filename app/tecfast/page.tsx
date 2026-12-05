@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Reveal } from '@/components/tecfast/Reveal';
 import { HeroShowcase } from '@/components/tecfast/HeroShowcase';
 import { MotionToggle } from '@/components/tecfast/MotionToggle';
+import { ScrollFX } from '@/components/tecfast/ScrollFX';
 import { IconArrowRight } from '@/components/tecfast/marks';
 import styles from './tecfast.module.css';
 
@@ -81,6 +82,16 @@ const MORE = [
   },
 ];
 
+/* Real relationships only: operators we build for, and the platform we won on.
+   Distinct brands only — Fujairah runs under Constellation's own mark, so it
+   stays in "More projects" rather than doubling the logo here. */
+const INSTITUTIONS = [
+  { name: 'Alibaba Cloud', role: 'Hackathon · 1st place', logo: `${BRAND}/alibaba-cloud.png` },
+  { name: 'Constellation Marine', role: 'Survey & inspection group', logo: `${BRAND}/constellation.png` },
+  { name: 'The Yacht Surveyors', role: 'Yacht condition surveys', logo: `${BRAND}/yacht.png` },
+  { name: 'ADOMS', role: 'Flag-State registry', logo: `${BRAND}/adoms-wordmark.png` },
+];
+
 function StatusTag({ status }: { status: 'live' | 'build' }) {
   return <span className={`${styles.statusTag} ${status === 'build' ? styles.build : ''}`}>{status === 'live' ? 'Live demo' : 'In build'}</span>;
 }
@@ -130,7 +141,7 @@ export default function TecFastPage() {
               <Reveal delay={60}>
                 <h1 className={styles.heroTitle}>
                   Maritime software.
-                  <span className={styles.accent}>Shipped fast.</span>
+                  <span className={styles.accentGrad}>Shipped fast.</span>
                 </h1>
               </Reveal>
               <Reveal delay={120}>
@@ -147,6 +158,12 @@ export default function TecFastPage() {
               <Reveal delay={240}>
                 <div className={styles.awards}>
                   <div className={styles.award}>
+                    <div className={styles.awardLogo}><img src={`${BRAND}/alibaba-cloud.png`} alt="Alibaba Cloud" /></div>
+                    <div className={styles.awardNum}><span className={styles.ig}>1st</span> place</div>
+                    <div className={styles.awardLabel}>Alibaba Cloud Hackathon</div>
+                    <div className={styles.awardSub}>2025 · first place</div>
+                  </div>
+                  <div className={styles.award}>
                     <div className={styles.awardNum}><em>8</em></div>
                     <div className={styles.awardLabel}>Systems in the studio</div>
                     <div className={styles.awardSub}>maritime + AI</div>
@@ -155,11 +172,6 @@ export default function TecFastPage() {
                     <div className={styles.awardNum}>3</div>
                     <div className={styles.awardLabel}>Live or in pilot</div>
                     <div className={styles.awardSub}>in production</div>
-                  </div>
-                  <div className={styles.award}>
-                    <div className={styles.awardNum}>5</div>
-                    <div className={styles.awardLabel}>Languages shipped</div>
-                    <div className={styles.awardSub}>incl. RTL</div>
                   </div>
                 </div>
               </Reveal>
@@ -187,13 +199,13 @@ export default function TecFastPage() {
             <Reveal className={styles.projectBody}>
               <div className={styles.projIndex}>
                 <span className={styles.pLogo}>
-                  {p.logo ? <img src={p.logo} alt="" /> : <span style={{ fontFamily: 'var(--tf-font-display)', fontWeight: 700, color: 'var(--tf-accent)', fontSize: 12 }}>{p.initials}</span>}
+                  {p.logo ? <img src={p.logo} alt="" /> : <span className={styles.initials}>{p.initials}</span>}
                 </span>
-                {String(i + 1).padStart(2, '0')} · {p.cat}
+                <span className={styles.num}>{String(i + 1).padStart(2, '0')}</span> · {p.cat}
               </div>
               <h2 className={styles.projTitle}>
                 {p.line1}
-                <span className={styles.accent}>{p.accent}</span>
+                <span className={i % 2 === 0 ? styles.accent : styles.accentR}>{p.accent}</span>
               </h2>
               <p className={styles.projBlurb}>{p.blurb}</p>
               <div className={styles.projMeta}>
@@ -205,7 +217,7 @@ export default function TecFastPage() {
               </div>
             </Reveal>
             <Reveal className={styles.projectVisual} delay={80}>
-              <div className={styles.projVisualWrap}>
+              <div className={styles.projVisualWrap} data-sp>
                 <div className={styles.projFrame}>
                   <div className={styles.projFrameBar}><span className={styles.projFrameDot} /><span className={styles.projFrameDot} /><span className={styles.projFrameDot} /></div>
                   {p.shot ? <img className={styles.projShot} src={p.shot} alt={`${p.line1} ${p.accent}`} loading="lazy" /> : <div className={styles.projPoster}>Screenshot on the way</div>}
@@ -244,16 +256,58 @@ export default function TecFastPage() {
         </div>
       </section>
 
-      {/* ---- Awards (owner-supplied placeholder) ---- */}
-      <section id="awards" className={`${styles.container} ${styles.section}`} style={{ paddingTop: 0 }}>
-        <Reveal className={styles.sectionHead}>
-          <span className={styles.eyebrow}>Awards &amp; recognition</span>
-          <h2 className={styles.sectionIntroTitle} style={{ marginTop: 16 }}>The wins, <span className={styles.accent}>in the open.</span></h2>
+      {/* ---- Supporting institutions ---- */}
+      <section id="partners" className={`${styles.container} ${styles.inst}`}>
+        <Reveal className={styles.instTop}>
+          <div>
+            <span className={styles.eyebrow}>Partners &amp; platforms</span>
+            <h2 className={styles.sectionIntroTitle} style={{ marginTop: 16, fontSize: 'clamp(28px, 3.4vw, 42px)' }}>
+              Teams we build <span className={styles.accentR}>for &amp; with.</span>
+            </h2>
+          </div>
+          <p className={styles.instNote}>Operators, platforms and institutions our systems are built for, deployed with, or recognised by.</p>
         </Reveal>
         <Reveal>
-          <div className={styles.placeholder}>
-            <h3>Awards &amp; recognition go here</h3>
-            <p>Send the real awards, hackathon wins, grants, press and partner logos and they drop into this band — same layout as the rest.</p>
+          <div className={styles.instStrip}>
+            {INSTITUTIONS.map((it) => (
+              <div key={it.name} className={styles.instItem}>
+                <span className={styles.instLogo}><img src={it.logo} alt={it.name} loading="lazy" /></span>
+                <span className={styles.instLabel}>{it.name}<br />{it.role}</span>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ---- Award feature: Alibaba Cloud Hackathon 2025, 1st place ---- */}
+      <section id="awards" className={`${styles.container} ${styles.section}`} style={{ paddingTop: 72 }}>
+        <Reveal className={styles.sectionHead}>
+          <span className={`${styles.eyebrow} ${styles.red}`}>Awards &amp; recognition</span>
+          <h2 className={styles.sectionIntroTitle} style={{ marginTop: 16 }}>The wins, <span className={styles.accentR}>in the open.</span></h2>
+        </Reveal>
+        <Reveal>
+          <div className={styles.awardFeature}>
+            <div className={styles.afGrid}>
+              <div className={styles.afLeft}>
+                <span className={styles.afRibbon}>Alibaba Cloud Hackathon · 2025</span>
+                <div className={styles.afPlace}>1st <span className={styles.accentGrad}>place.</span></div>
+                <div className={styles.afTitle}>Alibaba Cloud Hackathon 2025</div>
+                <div className={styles.afLogo}><img src={`${BRAND}/alibaba-cloud.png`} alt="Alibaba Cloud" /></div>
+                <p className={styles.afDesc}>First place at the 2025 Alibaba Cloud Hackathon — conceived, built and shipped on Alibaba Cloud under a hard deadline. A short write-up of what we built and the screenshots are on the way.</p>
+                <div className={styles.afChips}>
+                  <span className={styles.chip}>Alibaba Cloud</span>
+                  <span className={styles.chip}>1st place</span>
+                  <span className={styles.chip}>2025</span>
+                </div>
+              </div>
+              <div className={styles.afRight}>
+                <div className={styles.afGallery}>
+                  <div className={`${styles.afPlaceholder} ${styles.afPlaceholderWide}`}><span>Application screenshots<br />drop in here</span></div>
+                  <div className={styles.afPlaceholder}><span>The build</span></div>
+                  <div className={styles.afPlaceholder}><span>What we shipped</span></div>
+                </div>
+              </div>
+            </div>
           </div>
         </Reveal>
       </section>
@@ -277,7 +331,7 @@ export default function TecFastPage() {
         <Reveal>
           <span className={styles.eyebrow} style={{ justifyContent: 'center' }}>Start a project</span>
           <h2 className={styles.contactTitle} style={{ marginTop: 20 }}>
-            What should we <span className={styles.accent}>build next?</span>
+            What should we <span className={styles.accentGrad}>build next?</span>
           </h2>
           <p className={styles.contactSub}>Tell us the process you want to put on rails. We’ll come back with how we’d approach it and what it takes to ship.</p>
           <div className={styles.contactCtas}>
@@ -308,6 +362,7 @@ export default function TecFastPage() {
         <a href="mailto:husayn@husayngokal.com" className={`${styles.dockPill} ${styles.dockGhost}`}>Email <IconArrowRight className={styles.arrow} width={14} height={14} /></a>
       </div>
       <div className={styles.motionDock}><MotionToggle /></div>
+      <ScrollFX />
     </>
   );
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styles from '@/app/tecfast/tecfast.module.css';
 import { IconArrowRight } from './marks';
 
@@ -23,7 +23,7 @@ function LogoChip({ app, cls }: { app: App; cls: string }) {
     <span className={cls}>
       {app.logo
         ? <img src={app.logo} alt="" />
-        : <span style={{ fontFamily: 'var(--tf-font-display)', fontWeight: 700, color: 'var(--tf-accent)', fontSize: 11 }}>{app.initials}</span>}
+        : <span style={{ fontFamily: 'var(--tf-font-display)', fontWeight: 700, color: 'var(--tf-accent)', fontSize: 15 }}>{app.initials}</span>}
     </span>
   );
 }
@@ -31,42 +31,48 @@ function LogoChip({ app, cls }: { app: App; cls: string }) {
 export function HeroShowcase() {
   const [idx, setIdx] = useState(0);
   const n = APPS.length;
+  // bump a key on each change so the shot replays its enter animation
+  const swapKey = useRef(0);
+  swapKey.current += 1;
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = window.setInterval(() => {
       if (document.documentElement.hasAttribute('data-tf-paused')) return;
       setIdx((i) => (i + 1) % n);
-    }, 3600);
+    }, 3800);
     return () => window.clearInterval(t);
   }, [n]);
 
+  const go = (next: number) => setIdx(((next % n) + n) % n);
   const cur = APPS[idx];
   const b1 = APPS[(idx + 1) % n];
   const b2 = APPS[(idx + 2) % n];
 
   return (
     <>
-      <div className={styles.stage}>
+      <div className={styles.stage} data-sp>
         <svg className={styles.stageOrbit} viewBox="0 0 680 540" aria-hidden>
-          <ellipse cx="340" cy="270" rx="320" ry="180" transform="rotate(-16 340 270)" />
-          <ellipse cx="340" cy="270" rx="240" ry="120" transform="rotate(-16 340 270)" />
+          <ellipse className={styles.o1} cx="340" cy="270" rx="320" ry="180" transform="rotate(-16 340 270)" />
+          <ellipse className={styles.o2} cx="340" cy="270" rx="240" ry="120" transform="rotate(-16 340 270)" />
         </svg>
 
         <div className={styles.floatCards}>
-          {/* two decorative back cards for depth (next projects) */}
           <div className={`${styles.floatCard} ${styles.fcBack1}`} aria-hidden>
             <div className={styles.fcBar}><span className={styles.fcDot} /><span className={styles.fcDot} /><span className={styles.fcDot} /></div>
-            <img src={b1.shot} alt="" />
+            <div className={styles.fcShot}><div className={styles.fcSwapFade} key={`b1-${swapKey.current}`}><img src={b1.shot} alt="" /></div></div>
           </div>
           <div className={`${styles.floatCard} ${styles.fcBack2}`} aria-hidden>
             <div className={styles.fcBar}><span className={styles.fcDot} /><span className={styles.fcDot} /><span className={styles.fcDot} /></div>
-            <img src={b2.shot} alt="" />
+            <div className={styles.fcShot}><div className={styles.fcSwapFade} key={`b2-${swapKey.current}`}><img src={b2.shot} alt="" /></div></div>
           </div>
-          {/* active project, front */}
           <div className={`${styles.floatCard} ${styles.fcFront}`}>
             <div className={styles.fcBar}><span className={styles.fcDot} /><span className={styles.fcDot} /><span className={styles.fcDot} /></div>
-            <img src={cur.shot} alt={`${cur.name} — ${cur.cat}`} />
+            <div className={styles.fcShot}>
+              <div className={styles.fcSwap} key={`fr-${swapKey.current}`}>
+                <img src={cur.shot} alt={`${cur.name} — ${cur.cat}`} />
+              </div>
+            </div>
           </div>
         </div>
 
@@ -77,10 +83,10 @@ export function HeroShowcase() {
             <div className={styles.cat}>{cur.cat}</div>
           </div>
           <div className={styles.navArrows}>
-            <button type="button" className={styles.navArrow} aria-label="Previous" onClick={() => setIdx((i) => (i - 1 + n) % n)}>
+            <button type="button" className={styles.navArrow} aria-label="Previous application" onClick={() => go(idx - 1)}>
               <IconArrowRight width={16} height={16} style={{ transform: 'rotate(180deg)' }} />
             </button>
-            <button type="button" className={styles.navArrow} aria-label="Next" onClick={() => setIdx((i) => (i + 1) % n)}>
+            <button type="button" className={styles.navArrow} aria-label="Next application" onClick={() => go(idx + 1)}>
               <IconArrowRight width={16} height={16} />
             </button>
           </div>
@@ -94,6 +100,7 @@ export function HeroShowcase() {
             key={a.key}
             type="button"
             className={`${styles.logoItem} ${i === idx ? styles.on : ''}`}
+            role="tab"
             aria-selected={i === idx}
             onClick={() => setIdx(i)}
           >
