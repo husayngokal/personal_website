@@ -174,8 +174,8 @@ const FOUNDERS = [
     flag: null as string | null,
   },
   {
-    initials: 'M',
-    name: 'Musab',
+    initials: 'MB',
+    name: 'Musab Bin Umair',
     role: 'Business & growth',
     alt: true,
     bio: 'Leads the business side — bringing in the work, running the commercial and partner relationships, and keeping the pipeline moving so the engineering can stay on the build.',
