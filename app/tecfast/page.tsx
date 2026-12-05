@@ -3,6 +3,7 @@ import { Reveal } from '@/components/tecfast/Reveal';
 import { HeroShowcase } from '@/components/tecfast/HeroShowcase';
 import { MotionToggle } from '@/components/tecfast/MotionToggle';
 import { ScrollFX } from '@/components/tecfast/ScrollFX';
+import { ProjectGallery } from '@/components/tecfast/ProjectGallery';
 import { IconArrowRight } from '@/components/tecfast/marks';
 import styles from './tecfast.module.css';
 
@@ -199,9 +200,9 @@ export default function TecFastPage() {
 
       {/* ---- Per-project sections ---- */}
       {PROJECTS.map((p, i) => (
-        <section key={p.key} className={`${styles.container} ${styles.project} ${i % 2 === 1 ? styles.flip : ''}`}>
-          <div className={styles.projectGrid}>
-            <Reveal className={styles.projectBody}>
+        <section key={p.key} className={`${styles.container} ${styles.project}`}>
+          <div className={styles.projHead}>
+            <Reveal>
               <div className={`${styles.projLogo} ${p.logoClass ? styles[p.logoClass] : ''}`}>
                 <img src={p.logo} alt={`${p.key} logo`} />
               </div>
@@ -212,7 +213,9 @@ export default function TecFastPage() {
                 {p.line1}
                 <span className={i % 2 === 0 ? styles.accent : styles.accentR}>{p.accent}</span>
               </h2>
-              <p className={styles.projBlurb}>{p.blurb}</p>
+            </Reveal>
+            <Reveal className={styles.projHeadR} delay={80}>
+              <p className={styles.projBlurb} style={{ marginTop: 0 }}>{p.blurb}</p>
               <div className={styles.projMeta}>
                 {p.chips.map((c) => <span key={c} className={styles.chip}>{c}</span>)}
               </div>
@@ -221,22 +224,10 @@ export default function TecFastPage() {
                 <WorkLink link={p.link} />
               </div>
             </Reveal>
-            <Reveal className={styles.projectVisual} delay={80}>
-              <div className={styles.projVisualWrap} data-sp>
-                <div className={styles.projFrame}>
-                  <div className={styles.projFrameBar}><span className={styles.projFrameDot} /><span className={styles.projFrameDot} /><span className={styles.projFrameDot} /></div>
-                  <img className={styles.projShot} src={p.shot} alt={`${p.line1} ${p.accent}`} loading="lazy" />
-                </div>
-                {p.thumbs.length > 0 && (
-                  <div className={styles.projThumbs}>
-                    {p.thumbs.map((t) => (
-                      <div key={t} className={styles.projThumb}><img src={t} alt="" loading="lazy" /></div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </Reveal>
           </div>
+          <Reveal delay={120}>
+            <ProjectGallery images={[p.shot, ...p.thumbs]} alt={`${p.line1} ${p.accent}`} />
+          </Reveal>
         </section>
       ))}
 
@@ -308,16 +299,40 @@ export default function TecFastPage() {
         </Reveal>
       </section>
 
-      {/* ---- Recognition (compact, understated) ---- */}
-      <section className={styles.container} style={{ paddingBottom: 8 }}>
+      {/* ---- Recognition / awards (4-up, near the foot) ---- */}
+      <section id="recognition" className={`${styles.container} ${styles.section}`} style={{ paddingTop: 0 }}>
+        <Reveal className={styles.sectionHead}>
+          <span className={`${styles.eyebrow} ${styles.red}`}>Awards &amp; recognition</span>
+          <h2 className={styles.sectionIntroTitle} style={{ marginTop: 16, fontSize: 'clamp(28px, 3.4vw, 42px)' }}>
+            On the <span className={styles.accentR}>record.</span>
+          </h2>
+        </Reveal>
         <Reveal>
-          <div className={styles.recognition}>
-            <span className={styles.recoLogo}><img src={`${BRAND}/alibaba-cloud.png`} alt="Alibaba Cloud" /></span>
-            <div className={styles.recoText}>
-              <div className={styles.recoTitle}><span className={styles.ig}>1st place</span> — Alibaba Cloud Hackathon 2025</div>
-              <div className={styles.recoSub}>Conceived, built and shipped on Alibaba Cloud under a hard deadline</div>
+          <div className={styles.recoGrid}>
+            <div className={styles.recoItem}>
+              <span className={styles.recoLogo}><img src={`${BRAND}/alibaba-cloud.png`} alt="Alibaba Cloud" /></span>
+              <div className={styles.recoKind}>1st place</div>
+              <div className={styles.recoHead}>Alibaba Cloud Hackathon</div>
+              <div className={styles.recoYear}>2025</div>
             </div>
-            <span className={styles.recoEyebrow}>Recognition</span>
+            <div className={styles.recoItem}>
+              <div className={styles.recoKind}>Trainer</div>
+              <div className={styles.recoHead}>Zayed University</div>
+              <div className={styles.recoOrg}>College of Interdisciplinary Studies (CIS)</div>
+              <div className={styles.recoYear}>2023</div>
+            </div>
+            <div className={styles.recoItem}>
+              <div className={styles.recoKind}>Speaker</div>
+              <div className={styles.recoHead}>Offshore Jack Up ME</div>
+              <div className={styles.recoOrg}>14th OJME</div>
+              <div className={styles.recoYear}>2026</div>
+            </div>
+            <div className={styles.recoItem}>
+              <div className={styles.recoKind}>Ambassador</div>
+              <div className={styles.recoHead}>CodersHQ</div>
+              <div className={styles.recoOrg}>Outstanding Engagement Award</div>
+              <div className={styles.recoYear}>2023</div>
+            </div>
           </div>
         </Reveal>
       </section>

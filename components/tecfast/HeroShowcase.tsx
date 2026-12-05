@@ -14,8 +14,8 @@ const APPS: App[] = [
   { key: 'slipwise', name: 'Slipwise', cat: 'War-risk underwriting', shot: `${SHOTS}/slipwise.webp`, logo: `${BRAND}/slipwise/slipwise-mark.png` },
   { key: 'mpie', name: 'MPIE', cat: 'Customs enforcement', shot: `${SHOTS}/mpie.webp`, logo: `${BRAND}/mali-seal.png` },
   { key: 'kedge', name: 'Kedge', cat: 'Mooring analysis', shot: `${SHOTS}/kedge.webp`, logo: `${BRAND}/kedge.png` },
-  { key: 'risk', name: 'Risk Matrix Portal', cat: 'Due-diligence scoring', shot: `${SHOTS}/risk.webp`, logo: `${BRAND}/adoms-coat.png` },
-  { key: 'endorsements', name: 'ADOMS Endorsements', cat: 'Flag-State AI', shot: `${SHOTS}/endorsements.webp`, logo: `${BRAND}/adoms-flag.png` },
+  { key: 'risk', name: 'Risk Matrix', cat: 'Due-diligence scoring', shot: `${SHOTS}/risk.webp`, logo: `${BRAND}/adoms-coat.png` },
+  { key: 'endorsements', name: 'Endorsements', cat: 'Flag-State AI', shot: `${SHOTS}/endorsements.webp`, logo: `${BRAND}/adoms-flag.png` },
 ];
 
 function LogoChip({ app, cls }: { app: App; cls: string }) {
