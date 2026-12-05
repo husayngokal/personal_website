@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Reveal } from '@/components/tecfast/Reveal';
 import { Booster } from '@/components/tecfast/Booster';
+import { HeroCarousel } from '@/components/tecfast/HeroCarousel';
 import { MotionToggle } from '@/components/tecfast/MotionToggle';
 import { IconArrowRight } from '@/components/tecfast/marks';
 import styles from './tecfast.module.css';
@@ -224,6 +225,7 @@ export default function TecFastPage() {
       <div className={styles.navTop}>
         <nav className={styles.nav} aria-label="TecFast Ventures">
           <Link href="/tecfast" className={styles.brand} aria-label="TecFast Ventures — home">
+            <span className={styles.brandBadge}><img src="/tecfast/brand/tfv-logo.png" alt="TFV" /></span>
             <span className={styles.brandText}>
               TecFast Ventures <span className={styles.liveDot} aria-hidden />
             </span>
@@ -312,33 +314,8 @@ export default function TecFastPage() {
               <div className={styles.cometHead} />
             </div>
 
-            {/* floating project chip */}
-            <div className={styles.ftag} aria-hidden>
-              <span className={styles.flogo}><img src={`${BRAND}/datum.png`} alt="" /></span>
-              <span>
-                Datum
-                <span className={styles.ftagMeta} style={{ display: 'block' }}>survey platform</span>
-              </span>
-            </div>
-
-            {/* abstract "console" card (decorative — not real data) */}
-            <div className={styles.card3d} aria-hidden>
-              <div className={styles.card3dBar}>
-                <span className={styles.card3dDot} /><span className={styles.card3dDot} /><span className={styles.card3dDot} />
-              </div>
-              <div style={{ padding: '18px 18px 22px' }}>
-                <div style={{ height: 10, width: '42%', borderRadius: 6, background: 'var(--tf-line-2)' }} />
-                <div style={{ height: 8, width: '72%', borderRadius: 6, background: 'var(--tf-line)', marginTop: 14 }} />
-                <div style={{ height: 8, width: '58%', borderRadius: 6, background: 'var(--tf-line)', marginTop: 10 }} />
-                <div style={{ display: 'flex', gap: 8, marginTop: 20 }}>
-                  <div style={{ height: 44, flex: 1, borderRadius: 8, background: 'var(--tf-paper-2)', border: '1px solid var(--tf-line)' }} />
-                  <div style={{ height: 44, flex: 1, borderRadius: 8, background: 'rgba(30,91,214,0.08)', border: '1px solid rgba(30,91,214,0.25)' }} />
-                </div>
-              </div>
-            </div>
-            <span className={styles.badge} aria-hidden>
-              <span className={styles.liveDot} /> In build · private demo
-            </span>
+            {/* cycling app screenshots (slides through the studio's work) */}
+            <HeroCarousel />
           </Reveal>
         </div>
       </header>
@@ -561,6 +538,7 @@ export default function TecFastPage() {
           <div className={styles.footerInner}>
             <div className={styles.footerBrand}>
               <span className={styles.brand}>
+                <span className={styles.brandBadge}><img src="/tecfast/brand/tfv-logo.png" alt="TFV" /></span>
                 <span className={styles.brandText}>TecFast Ventures</span>
               </span>
               <p className={styles.footerTagline}>

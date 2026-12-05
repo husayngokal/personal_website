@@ -184,6 +184,20 @@
 }
 .brand { display: inline-flex; align-items: center; gap: 11px; }
 .brandGlyph { height: 30px; width: auto; flex: none; display: block; color: var(--tf-ink); }
+/* the real TFV comet mark (white) on its native dark badge, so it stays
+   legible on the light paper. */
+.brandBadge {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 9px;
+  background: #0A0F1A;
+  overflow: hidden;
+  flex: none;
+  box-shadow: 0 1px 0 rgba(21,36,59,0.06), inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+.brandBadge img { height: 23px; width: auto; display: block; }
 .brandText {
   display: inline-flex;
   align-items: center;
@@ -437,7 +451,48 @@
   transition: transform 500ms var(--tf-ease);
 }
 .card3d:hover { transform: perspective(1400px) rotateY(-4deg) rotateX(1deg); }
-.card3d img { width: 100%; height: auto; display: block; }
+.card3d > img { width: 100%; height: auto; display: block; }
+
+/* ---- hero carousel (cycles through the app screenshots) ---- */
+.hcViewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--tf-paper-2);
+}
+.hcSlide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0;
+  transform: translateX(16px) scale(1.015);
+  transition: opacity 760ms var(--tf-ease), transform 760ms var(--tf-ease);
+  will-change: opacity, transform;
+}
+.hcActive { opacity: 1; transform: none; }
+.hcDots {
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  width: 72%;
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  z-index: 6;
+}
+.hcDot {
+  width: 7px; height: 7px;
+  border: none; padding: 0; cursor: pointer;
+  border-radius: 50%;
+  background: var(--tf-line-2);
+  transition: background 300ms var(--tf-ease), width 300ms var(--tf-ease);
+}
+.hcDot:hover { background: var(--tf-faint); }
+.hcDotOn { background: var(--tf-blue); width: 20px; border-radius: 4px; }
 .card3dBar {
   display: flex; align-items: center; gap: 6px;
   padding: 9px 12px;
