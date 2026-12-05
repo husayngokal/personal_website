@@ -43,3 +43,21 @@ export const IconCompass = (p: SVGProps<SVGSVGElement>) => (
 export const IconArrowRight = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base} width={18} height={18} {...p}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
+export const IconArrowUpRight = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} width={15} height={15} {...p}><path d="M7 17 17 7M7 7h10v10" /></svg>
+);
+export const IconArrowDown = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} width={15} height={15} {...p}><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+);
+export const IconExpand = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} width={15} height={15} {...p}><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+);
+export const IconClose = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} width={18} height={18} {...p}><path d="M18 6 6 18M6 6l12 12" /></svg>
+);
+export const IconMenu = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} width={20} height={20} {...p}><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+);
+export const IconPlus = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} width={15} height={15} {...p}><path d="M12 5v14M5 12h14" /></svg>
+);
