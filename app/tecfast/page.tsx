@@ -504,19 +504,10 @@ export default function TecFastPage() {
               how we’d approach it and what it takes to ship.
             </p>
             <div className={styles.heroCtas} style={{ justifyContent: 'center' }}>
-              {/* Placeholder address: .example never resolves. Swap for the
-                  real TecFast inbox / booking link. */}
-              <a href="mailto:hello@tecfast.example" className={styles.btnPrimary}>
-                hello@tecfast.example <IconArrowRight className={styles.arrow} width={16} height={16} />
+              <a href="mailto:husayn@husayngokal.com" className={styles.btnPrimary}>
+                husayn@husayngokal.com <IconArrowRight className={styles.arrow} width={16} height={16} />
               </a>
               <a href="#work" className={styles.btnGhost}>See the work first</a>
-            </div>
-            <div className={styles.note}>
-              <span>
-                <strong>Placeholder contact.</strong> Send the real TecFast email
-                and a booking link (Cal.com / Calendly) and this becomes a proper
-                contact form or inline booking.
-              </span>
             </div>
           </div>
         </Reveal>
@@ -546,7 +537,7 @@ export default function TecFastPage() {
               </div>
               <div className={styles.footerCol}>
                 <h4>Connect</h4>
-                <a href="mailto:hello@tecfast.example">Email</a>
+                <a href="mailto:husayn@husayngokal.com">Email</a>
                 <a href="https://mpie.husayngokal.com" target="_blank" rel="noopener noreferrer">MPIE demo</a>
                 <Link href="/">husayn gokal.</Link>
               </div>
