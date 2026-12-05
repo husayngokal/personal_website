@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { inter, instrumentSerif, jetbrainsMono } from '@/app/fonts';
+import { sourceSerif, plexSans, plexMono } from '@/app/fonts';
 import { DocumentTheme } from '@/components/tecfast/DocumentTheme';
 import styles from './tecfast.module.css';
 
@@ -52,7 +52,7 @@ export const viewport: Viewport = {
 
 export default function TecFastLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`${styles.root} ${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}>
+    <div className={`${styles.root} ${sourceSerif.variable} ${plexSans.variable} ${plexMono.variable}`}>
       {/* Paper document background for overscroll; self-cleans on nav away. */}
       <DocumentTheme />
       {children}

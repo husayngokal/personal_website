@@ -7,60 +7,69 @@ import { IconArrowRight } from '@/components/tecfast/marks';
 import styles from './tecfast.module.css';
 
 /*
- * TecFast Ventures — Amir-clone direction (amirkazemkhani.com structure,
- * typography, colour treatment and motion), with TFV's content and brand
- * (name + comet logo + blue accent). Honest content; live links only for
- * genuinely public deployments. Awards & Stories are owner-supplied
- * placeholders.
+ * TecFast Ventures — software & AI for compliance-heavy, regulated industries.
+ * The projects (marine survey, war-risk underwriting, flag-state registries,
+ * customs enforcement, mooring engineering, due-diligence) are examples of
+ * that, not the whole story. House type system; honest content; live links
+ * only for genuinely public deployments.
  */
 export const metadata = {
-  title: { absolute: 'TecFast Ventures — Maritime-grade software & AI studio' },
+  title: { absolute: 'TecFast Ventures — Software & AI for regulated industries' },
 };
 
 const BRAND = '/tecfast/brand';
 const SHOTS = '/tecfast/shots';
 
 type Link2 = { kind: 'live'; href: string; label: string } | { kind: 'request' };
+type Project = {
+  key: string; logo: string; logoClass?: 'tall' | 'wide'; line1: string; accent: string;
+  cat: string; status: 'live' | 'build'; blurb: string; chips: string[]; link: Link2;
+  shot: string; thumbs: string[];
+};
 
-const PROJECTS: {
-  key: string; logo?: string; initials?: string; line1: string; accent: string;
-  cat: string; status: 'live' | 'build'; blurb: string; chips: string[]; link: Link2; shot: string | null;
-}[] = [
+const PROJECTS: Project[] = [
   {
     key: 'datum', logo: `${BRAND}/datum.png`, line1: 'Every survey.', accent: 'One system.',
     cat: 'Marine survey platform', status: 'build',
     blurb: 'A multi-tenant platform for marine warranty and casualty surveyors — job intake, structured field capture on site, and clean report generation in one place, with strict per-tenant data isolation so each firm’s work stays its own.',
-    chips: ['Next.js', 'Postgres RLS', 'Multi-tenant', 'AI reports'], link: { kind: 'request' }, shot: `${SHOTS}/datum.webp`,
+    chips: ['Next.js', 'Postgres RLS', 'Multi-tenant', 'AI reports'], link: { kind: 'request' },
+    shot: `${SHOTS}/datum.webp`, thumbs: [],
   },
   {
     key: 'slipwise', logo: `${BRAND}/slipwise/slipwise-mark.png`, line1: 'War-risk cover.', accent: 'Bound faster.',
     cat: 'Marine war-risk underwriting', status: 'build',
     blurb: 'A quote-to-bind workflow for marine war, strikes and political-risk cover — structured submissions, voyage war-zones, rating and documents, with an AI agent assisting the underwriter. A spreadsheet-and-email process becomes one auditable pipeline.',
-    chips: ['NestJS', 'TypeScript', 'AI agent', 'Underwriting'], link: { kind: 'request' }, shot: `${SHOTS}/slipwise.webp`,
+    chips: ['NestJS', 'TypeScript', 'AI agent', 'Underwriting'], link: { kind: 'request' },
+    shot: `${SHOTS}/slipwise.webp`, thumbs: [`${SHOTS}/slipwise-amphitrite.webp`],
   },
   {
-    key: 'mpie', logo: `${BRAND}/mpie.svg`, line1: 'Every device.', accent: 'Declared & cleared.',
+    key: 'mpie', logo: `${BRAND}/mali-seal.png`, logoClass: 'tall', line1: 'Every device.', accent: 'Declared & cleared.',
     cat: 'Customs enforcement — demonstrator', status: 'live',
     blurb: 'A mobile-phone import-duty enforcement platform — public IMEI lookup, device declaration and mobile-money payment, and a customs console for census, fraud, enforcement and compliance. A bilingual (FR / EN) stage-one demonstrator on simulated data.',
-    chips: ['Go', 'IMEI / customs', 'Mobile money', 'FR / EN'], link: { kind: 'live', href: 'https://mpie.husayngokal.com', label: 'mpie.husayngokal.com' }, shot: `${SHOTS}/mpie.webp`,
+    chips: ['Go', 'IMEI / customs', 'Mobile money', 'FR / EN'],
+    link: { kind: 'live', href: 'https://mpie.husayngokal.com', label: 'mpie.husayngokal.com' },
+    shot: `${SHOTS}/mpie.webp`, thumbs: [`${SHOTS}/mpie-lookup.webp`, `${SHOTS}/mpie-pay.webp`],
   },
   {
     key: 'kedge', logo: `${BRAND}/kedge.png`, line1: 'Mooring analysis.', accent: 'In-house.',
     cat: 'Spread-mooring analysis', status: 'build',
     blurb: 'A quasi-static spread-mooring workbench — a catenary solver, vessel equilibrium under wind, current and waves, per-line tensions and safety factors to API RP 2SK, intact and damaged conditions, a 360° capability rose and one-click report export. Built to replace costly per-seat incumbent tools.',
-    chips: ['React', 'Catenary solver', 'API RP 2SK', 'Windows app'], link: { kind: 'request' }, shot: `${SHOTS}/kedge.webp`,
+    chips: ['React', 'Catenary solver', 'API RP 2SK', 'Windows app'], link: { kind: 'request' },
+    shot: `${SHOTS}/kedge.webp`, thumbs: [`${SHOTS}/kedge-rose.webp`, `${SHOTS}/kedge-report.webp`],
   },
   {
-    key: 'endorsements', logo: `${BRAND}/adoms.jpeg`, line1: 'Seafarer endorsements.', accent: 'Filed for you.',
+    key: 'endorsements', logo: `${BRAND}/adoms-registry.png`, logoClass: 'wide', line1: 'Seafarer endorsements.', accent: 'Filed for you.',
     cat: 'Flag-State certificate AI', status: 'build',
     blurb: 'Automates seafarer certificate-of-competency endorsements for a flag-State registry. A local PII shield masks personal data before anything reaches a model and restores it after, so names and document numbers never leave the perimeter.',
-    chips: ['AI agent', 'Local PII shield', 'Flag-State', 'Workflow'], link: { kind: 'request' }, shot: `${SHOTS}/endorsements.webp`,
+    chips: ['AI agent', 'Local PII shield', 'Flag-State', 'Workflow'], link: { kind: 'request' },
+    shot: `${SHOTS}/endorsements.webp`, thumbs: [],
   },
   {
-    key: 'risk', initials: 'RM', line1: 'Pre-registration risk.', accent: 'Scored in minutes.',
+    key: 'risk', logo: `${BRAND}/adoms-coat.png`, logoClass: 'tall', line1: 'Pre-registration risk.', accent: 'Scored in minutes.',
     cat: 'On-prem due-diligence', status: 'build',
     blurb: 'A risk-matrix portal for vessel pre-registration due diligence — EQUASIS, UN / UK / US / EU sanctions and shadow-fleet checks, weighted scoring and an AI OSINT sanity check — running on-premise inside the organisation’s own network.',
-    chips: ['On-prem', 'Sanctions screening', 'AI OSINT', 'Scoring'], link: { kind: 'request' }, shot: `${SHOTS}/risk.webp`,
+    chips: ['On-prem', 'Sanctions screening', 'AI OSINT', 'Scoring'], link: { kind: 'request' },
+    shot: `${SHOTS}/risk.webp`, thumbs: [],
   },
 ];
 
@@ -82,14 +91,11 @@ const MORE = [
   },
 ];
 
-/* Real relationships only: operators we build for, and the platform we won on.
-   Distinct brands only — Fujairah runs under Constellation's own mark, so it
-   stays in "More projects" rather than doubling the logo here. */
+/* Distinct operators / platforms only. */
 const INSTITUTIONS: { name: string; role: string; logo: string; emblem?: boolean }[] = [
   { name: 'Alibaba Cloud', role: 'Cloud platform', logo: `${BRAND}/alibaba-cloud.png` },
   { name: 'Constellation Marine', role: 'Survey & inspection group', logo: `${BRAND}/constellation.png`, emblem: true },
-  { name: 'The Yacht Surveyors', role: 'Yacht condition surveys', logo: `${BRAND}/yacht.png` },
-  { name: 'ADOMS', role: 'Flag-State registry', logo: `${BRAND}/adoms-wordmark.png` },
+  { name: 'ADOMS', role: 'Antigua & Barbuda flag state', logo: `${BRAND}/adoms-registry.png` },
 ];
 
 function StatusTag({ status }: { status: 'live' | 'build' }) {
@@ -125,7 +131,7 @@ export default function TecFastPage() {
           <div className={`${styles.navLinks} ${styles.navLinksHideMobile}`}>
             <a href="#work">The work</a>
             <a href="#more">More projects</a>
-            <a href="#studio">Studio</a>
+            <a href="#partners">Partners</a>
             <a href="#contact">Contact</a>
           </div>
           <a href="#contact" className={styles.navPill}>Let’s talk <IconArrowRight className={styles.arrow} width={15} height={15} /></a>
@@ -137,16 +143,16 @@ export default function TecFastPage() {
         <div className={styles.hero}>
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
-              <Reveal><span className={`${styles.eyebrow} ${styles.red}`}>Maritime-grade software &amp; AI · Est. 2025</span></Reveal>
+              <Reveal><span className={`${styles.eyebrow} ${styles.red}`}>Compliance-grade software &amp; AI · Est. 2025</span></Reveal>
               <Reveal delay={60}>
                 <h1 className={styles.heroTitle}>
-                  Maritime software.
-                  <span className={styles.accentGrad}>Shipped fast.</span>
+                  Software for
+                  <span className={styles.accentGrad}>regulated industries.</span>
                 </h1>
               </Reveal>
               <Reveal delay={120}>
                 <p className={styles.heroSub}>
-                  We build the platforms maritime surveyors, underwriters and registries actually run on — then stay on to grow them. Real systems, in production, not prototypes.
+                  We build the platforms compliance-heavy teams — marine surveyors, underwriters, flag-State registries, customs authorities — actually run on. Real systems, in production, not prototypes.
                 </p>
               </Reveal>
               <Reveal delay={180}>
@@ -158,20 +164,19 @@ export default function TecFastPage() {
               <Reveal delay={240}>
                 <div className={styles.awards}>
                   <div className={styles.award}>
-                    <div className={styles.awardLogo}><img src={`${BRAND}/alibaba-cloud.png`} alt="Alibaba Cloud" /></div>
-                    <div className={styles.awardNum}><span className={styles.ig}>1st</span> place</div>
-                    <div className={styles.awardLabel}>Alibaba Cloud Hackathon</div>
-                    <div className={styles.awardSub}>2025 · first place</div>
-                  </div>
-                  <div className={styles.award}>
                     <div className={styles.awardNum}><em>8</em></div>
                     <div className={styles.awardLabel}>Systems in the studio</div>
-                    <div className={styles.awardSub}>maritime + AI</div>
+                    <div className={styles.awardSub}>compliance + AI</div>
                   </div>
                   <div className={styles.award}>
                     <div className={styles.awardNum}>3</div>
                     <div className={styles.awardLabel}>Live or in pilot</div>
                     <div className={styles.awardSub}>in production</div>
+                  </div>
+                  <div className={styles.award}>
+                    <div className={styles.awardNum}>5</div>
+                    <div className={styles.awardLabel}>Languages shipped</div>
+                    <div className={styles.awardSub}>incl. RTL</div>
                   </div>
                 </div>
               </Reveal>
@@ -187,7 +192,7 @@ export default function TecFastPage() {
         <Reveal className={styles.sectionHead}>
           <span className={styles.eyebrow}>Selected work</span>
           <h2 className={styles.sectionIntroTitle} style={{ marginTop: 16 }}>
-            Platforms the maritime industry <span className={styles.accent}>runs on.</span>
+            Platforms regulated industries <span className={styles.accent}>run on.</span>
           </h2>
         </Reveal>
       </section>
@@ -197,10 +202,10 @@ export default function TecFastPage() {
         <section key={p.key} className={`${styles.container} ${styles.project} ${i % 2 === 1 ? styles.flip : ''}`}>
           <div className={styles.projectGrid}>
             <Reveal className={styles.projectBody}>
+              <div className={`${styles.projLogo} ${p.logoClass ? styles[p.logoClass] : ''}`}>
+                <img src={p.logo} alt={`${p.key} logo`} />
+              </div>
               <div className={styles.projIndex}>
-                <span className={styles.pLogo}>
-                  {p.logo ? <img src={p.logo} alt="" /> : <span className={styles.initials}>{p.initials}</span>}
-                </span>
                 <span className={styles.num}>{String(i + 1).padStart(2, '0')}</span> · {p.cat}
               </div>
               <h2 className={styles.projTitle}>
@@ -220,8 +225,15 @@ export default function TecFastPage() {
               <div className={styles.projVisualWrap} data-sp>
                 <div className={styles.projFrame}>
                   <div className={styles.projFrameBar}><span className={styles.projFrameDot} /><span className={styles.projFrameDot} /><span className={styles.projFrameDot} /></div>
-                  {p.shot ? <img className={styles.projShot} src={p.shot} alt={`${p.line1} ${p.accent}`} loading="lazy" /> : <div className={styles.projPoster}>Screenshot on the way</div>}
+                  <img className={styles.projShot} src={p.shot} alt={`${p.line1} ${p.accent}`} loading="lazy" />
                 </div>
+                {p.thumbs.length > 0 && (
+                  <div className={styles.projThumbs}>
+                    {p.thumbs.map((t) => (
+                      <div key={t} className={styles.projThumb}><img src={t} alt="" loading="lazy" /></div>
+                    ))}
+                  </div>
+                )}
               </div>
             </Reveal>
           </div>
@@ -282,40 +294,8 @@ export default function TecFastPage() {
         </Reveal>
       </section>
 
-      {/* ---- Award feature: Alibaba Cloud Hackathon 2025, 1st place ---- */}
-      <section id="awards" className={`${styles.container} ${styles.section}`} style={{ paddingTop: 72 }}>
-        <Reveal className={styles.sectionHead}>
-          <span className={`${styles.eyebrow} ${styles.red}`}>Awards &amp; recognition</span>
-          <h2 className={styles.sectionIntroTitle} style={{ marginTop: 16 }}>The wins, <span className={styles.accentR}>in the open.</span></h2>
-        </Reveal>
-        <Reveal>
-          <div className={styles.awardFeature}>
-            <div className={styles.afGrid}>
-              <div className={styles.afLeft}>
-                <span className={styles.afRibbon}>Alibaba Cloud Hackathon · 2025</span>
-                <div className={styles.afPlace}>1st <span className={styles.accentR}>place.</span></div>
-                <div className={styles.afLogo}><img src={`${BRAND}/alibaba-cloud.png`} alt="Alibaba Cloud" /></div>
-                <p className={styles.afDesc}>First place at the 2025 Alibaba Cloud Hackathon — conceived, built and shipped on Alibaba Cloud under a hard deadline.</p>
-                <div className={styles.afChips}>
-                  <span className={styles.chip}>Shipped on Alibaba Cloud</span>
-                  <span className={styles.chip}>Built under deadline</span>
-                  <span className={styles.chip}>Walkthrough on request</span>
-                </div>
-              </div>
-              <div className={styles.afRight}>
-                <div className={styles.afGallery}>
-                  <div className={`${styles.afPlaceholder} ${styles.afPlaceholderWide}`}><span>Application screenshots<br />drop in here</span></div>
-                  <div className={styles.afPlaceholder}><span>The build</span></div>
-                  <div className={styles.afPlaceholder}><span>What we shipped</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* ---- Stories (owner-supplied placeholder) ---- */}
-      <section id="studio" className={`${styles.container} ${styles.section}`} style={{ paddingTop: 0 }}>
+      {/* ---- Studio (owner-supplied placeholder) ---- */}
+      <section id="studio" className={`${styles.container} ${styles.section}`}>
         <Reveal className={styles.sectionHead}>
           <span className={styles.eyebrow}>The studio</span>
           <h2 className={styles.sectionIntroTitle} style={{ marginTop: 16 }}>The stories <span className={styles.accent}>behind the work.</span></h2>
@@ -324,6 +304,20 @@ export default function TecFastPage() {
           <div className={styles.placeholder}>
             <h3>Studio &amp; stories go here</h3>
             <p>Founders (Husayn Gokal · clients &amp; engineering, Musab Bin Umair · business &amp; growth) and the stories behind the builds — send the detail and I’ll lay it out.</p>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ---- Recognition (compact, understated) ---- */}
+      <section className={styles.container} style={{ paddingBottom: 8 }}>
+        <Reveal>
+          <div className={styles.recognition}>
+            <span className={styles.recoLogo}><img src={`${BRAND}/alibaba-cloud.png`} alt="Alibaba Cloud" /></span>
+            <div className={styles.recoText}>
+              <div className={styles.recoTitle}><span className={styles.ig}>1st place</span> — Alibaba Cloud Hackathon 2025</div>
+              <div className={styles.recoSub}>Conceived, built and shipped on Alibaba Cloud under a hard deadline</div>
+            </div>
+            <span className={styles.recoEyebrow}>Recognition</span>
           </div>
         </Reveal>
       </section>
@@ -347,7 +341,7 @@ export default function TecFastPage() {
       <footer className={styles.footer}>
         <div className={styles.container}>
           <div className={styles.footerInner}>
-            <span className={styles.footerTag}>© {new Date().getFullYear()} TecFast Ventures — maritime-grade software &amp; AI.</span>
+            <span className={styles.footerTag}>© {new Date().getFullYear()} TecFast Ventures — software &amp; AI for regulated industries.</span>
             <div className={styles.footerLinks}>
               <a href="#work">The work</a>
               <a href="#contact">Contact</a>

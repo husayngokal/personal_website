@@ -12,10 +12,10 @@ type App = { key: string; name: string; cat: string; shot: string; logo?: string
 const APPS: App[] = [
   { key: 'datum', name: 'Datum', cat: 'Marine survey platform', shot: `${SHOTS}/datum.webp`, logo: `${BRAND}/datum.png` },
   { key: 'slipwise', name: 'Slipwise', cat: 'War-risk underwriting', shot: `${SHOTS}/slipwise.webp`, logo: `${BRAND}/slipwise/slipwise-mark.png` },
-  { key: 'mpie', name: 'MPIE', cat: 'Customs enforcement', shot: `${SHOTS}/mpie.webp`, logo: `${BRAND}/mpie.svg` },
+  { key: 'mpie', name: 'MPIE', cat: 'Customs enforcement', shot: `${SHOTS}/mpie.webp`, logo: `${BRAND}/mali-seal.png` },
   { key: 'kedge', name: 'Kedge', cat: 'Mooring analysis', shot: `${SHOTS}/kedge.webp`, logo: `${BRAND}/kedge.png` },
-  { key: 'risk', name: 'Risk Matrix Portal', cat: 'Due-diligence scoring', shot: `${SHOTS}/risk.webp`, initials: 'RM' },
-  { key: 'endorsements', name: 'ADOMS Endorsements', cat: 'Flag-State AI', shot: `${SHOTS}/endorsements.webp`, logo: `${BRAND}/adoms.jpeg` },
+  { key: 'risk', name: 'Risk Matrix Portal', cat: 'Due-diligence scoring', shot: `${SHOTS}/risk.webp`, logo: `${BRAND}/adoms-coat.png` },
+  { key: 'endorsements', name: 'ADOMS Endorsements', cat: 'Flag-State AI', shot: `${SHOTS}/endorsements.webp`, logo: `${BRAND}/adoms-flag.png` },
 ];
 
 function LogoChip({ app, cls }: { app: App; cls: string }) {
