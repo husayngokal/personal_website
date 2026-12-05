@@ -82,6 +82,12 @@
 
 .root > * { position: relative; z-index: 1; }
 
+/* Anchor targets clear the sticky nav instead of hiding beneath it. */
+.root :global(#work),
+.root :global(#approach),
+.root :global(#studio),
+.root :global(#contact) { scroll-margin-top: 96px; }
+
 /* ---- Override inherited globals inside the TecFast scope ------------ */
 .root :is(h1, h2, h3, h4, h5, h6) {
   font-family: var(--tf-display);
