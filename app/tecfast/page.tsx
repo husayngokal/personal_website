@@ -283,14 +283,14 @@ export default function TecFastPage() {
                       <div className={styles.awardSub}>compliance + AI</div>
                     </div>
                     <div className={styles.award}>
-                      <div className={styles.awardNum}>3</div>
-                      <div className={styles.awardLabel}>Live or in pilot</div>
-                      <div className={styles.awardSub}>in production</div>
+                      <div className={styles.awardNum}>30%</div>
+                      <div className={styles.awardLabel}>Lower operating costs</div>
+                      <div className={styles.awardSub}>up to, for client teams</div>
                     </div>
                     <div className={styles.award}>
-                      <div className={styles.awardNum}>5</div>
-                      <div className={styles.awardLabel}>Languages shipped</div>
-                      <div className={styles.awardSub}>incl. RTL</div>
+                      <div className={styles.awardNum}>15+</div>
+                      <div className={styles.awardLabel}>Sanctions &amp; compliance checks</div>
+                      <div className={styles.awardSub}>UN, UK, US, EU + more</div>
                     </div>
                   </div>
                 </Reveal>
