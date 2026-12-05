@@ -566,21 +566,6 @@ export default function TecFastPage() {
         </div>
       </footer>
 
-      {/* ---- floating contact dock ---- */}
-      <div className={styles.contactDock}>
-        <a
-          href="https://cal.com/tecfast/20min"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${styles.dockPill} ${styles.dockPrimary}`}
-        >
-          Book a call <IconArrowUpRight className={styles.arrow} width={14} height={14} />
-        </a>
-        <a href="mailto:husayn@husayngokal.com" className={`${styles.dockPill} ${styles.dockGhost}`}>
-          Email <IconArrowUpRight className={styles.arrow} width={14} height={14} />
-        </a>
-      </div>
-
       <ScrollFX />
     </>
   );
