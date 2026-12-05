@@ -51,8 +51,8 @@
   background: var(--tf-paper);
   color: var(--tf-ink);
   font-family: var(--tf-font-body);
-  font-size: 16.5px;
-  line-height: 1.62;
+  font-size: 15px;
+  line-height: 1.6;
   letter-spacing: -0.005em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -234,18 +234,18 @@
     linear-gradient(180deg, #F7F9FB 0%, #F2F5FA 100%);
   border-bottom: 1px solid var(--tf-line);
 }
-.hero { padding: 48px 0 36px; position: relative; }
-.heroGrid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 48px; align-items: center; }
+.hero { padding: 38px 0 30px; position: relative; }
+.heroGrid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 44px; align-items: center; }
 .heroGrid > * { min-width: 0; }
-.heroCopy { max-width: 46ch; }
+.heroCopy { max-width: 42ch; }
 .heroTitle {
   font-family: var(--tf-font-display);
   font-weight: 700;
-  font-size: clamp(44px, 5.4vw, 76px);
+  font-size: clamp(36px, 4.4vw, 62px);
   line-height: 0.98;
   letter-spacing: -0.036em;
   color: var(--tf-ink);
-  margin-top: 16px;
+  margin-top: 14px;
 }
 .heroTitle .accent,
 .heroTitle .accentR,
@@ -260,13 +260,13 @@
 .heroSub {
   font-family: var(--tf-font-body);
   color: var(--tf-muted);
-  font-size: clamp(16px, 1.3vw, 18px);
-  line-height: 1.62;
-  margin-top: 22px;
+  font-size: clamp(14px, 1.05vw, 15.5px);
+  line-height: 1.6;
+  margin-top: 18px;
   max-width: 46ch;
 }
 
-.heroCtas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.heroCtas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .btnPrimary {
   font-family: var(--tf-font-body);
   display: inline-flex;
@@ -305,12 +305,12 @@
 .linkRequest:hover .arrow { transform: translate(2px, -2px); }
 
 /* metrics row */
-.awards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 38px; }
+.awards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 30px; }
 .award { padding: 2px 18px; border-left: 1px solid var(--tf-line-2); min-width: 0; }
 .award:first-child { padding-left: 0; border-left: none; }
 .awardNum {
   font-family: var(--tf-font-display);
-  font-size: 28px;
+  font-size: 23px;
   font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--tf-ink);
@@ -323,8 +323,9 @@
 /* ---- hero stage: floating tilted cards fanned on orbit arcs ---- */
 .stage {
   position: relative;
-  min-height: 500px;
-  perspective: 1700px;
+  min-height: 580px;
+  perspective: 1800px;
+  margin-right: -12px;
   transform: translateY(calc(var(--sp, 0) * -10px));
   will-change: transform;
 }
@@ -345,15 +346,16 @@
   transition: opacity 0.65s var(--tf-ease), transform 0.75s var(--tf-ease-spring), box-shadow 0.3s var(--tf-ease);
 }
 .floatCard img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-.fcBack1 { width: 42%; top: 2%; left: -4%; transform: rotateY(18deg) rotateX(6deg) rotate(-5deg) translateZ(-90px); opacity: 0.52; pointer-events: none; }
-.fcBack2 { width: 32%; aspect-ratio: 4 / 5; top: -4%; right: -2%; transform: rotateY(-22deg) rotateX(7deg) rotate(7deg) translateZ(-115px); opacity: 0.44; pointer-events: none; }
+.fcBack1 { width: 46%; top: 2%; left: -6%; transform: rotateY(18deg) rotateX(6deg) rotate(-5deg) translateZ(-92px); opacity: 0.52; pointer-events: none; }
+.fcBack2 { width: 35%; aspect-ratio: 4 / 5; top: -5%; right: -4%; transform: rotateY(-22deg) rotateX(7deg) rotate(7deg) translateZ(-118px); opacity: 0.44; pointer-events: none; }
 .fcFront {
-  width: 92%;
+  width: 99%;
   bottom: 4%;
-  right: 1%;
-  transform: rotateY(-7deg) rotateX(2.5deg) translateZ(56px);
+  right: 0;
+  transform: rotateY(-6deg) rotateX(2deg) translateZ(60px);
   z-index: 2;
   display: block;
+  box-shadow: 0 44px 90px -34px rgba(17, 27, 34, 0.42);
 }
 .fcFront:hover { transform: rotateY(-2deg) rotateX(1deg) translateZ(68px); box-shadow: 0 40px 80px -30px rgba(17, 27, 34, 0.42); }
 .fcBar {
@@ -532,14 +534,14 @@
 .motionGlyph { width: 7px; height: 7px; border-radius: 50%; background: var(--tf-red); }
 
 /* ---- Explore staggered intro ---- */
-.exploreIntro { padding: 96px 36px 64px; }
+.exploreIntro { padding: 72px 36px 48px; }
 .exploreTitle {
   font-family: var(--tf-font-display);
   font-weight: 700;
-  font-size: clamp(36px, 5vw, 66px);
-  line-height: 1.04;
+  font-size: clamp(29px, 4vw, 53px);
+  line-height: 1.05;
   letter-spacing: -0.036em;
-  margin-top: 18px;
+  margin-top: 16px;
 }
 .exploreLine1, .exploreLine2, .exploreLine3 { display: block; }
 .exploreLine1 { color: var(--tf-ink); }
@@ -552,7 +554,7 @@
   --world-accent: var(--tf-accent);
   --world-accent-soft: rgba(30, 91, 214, 0.08);
   position: relative;
-  padding: 84px 0 96px;
+  padding: 64px 0 74px;
   background: var(--world-bg);
   border-top: 1px solid var(--tf-line);
   overflow: hidden;
@@ -605,8 +607,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 22px;
-  margin-bottom: 40px;
+  padding-bottom: 20px;
+  margin-bottom: 32px;
   border-bottom: 1px solid var(--tf-line);
 }
 .projIndex {
@@ -662,7 +664,7 @@
 .projWord {
   font-family: var(--tf-font-display);
   font-weight: 700;
-  font-size: clamp(32px, 3.6vw, 46px);
+  font-size: clamp(26px, 2.9vw, 38px);
   line-height: 1.0;
   letter-spacing: -0.03em;
   color: var(--tf-ink);
@@ -672,8 +674,8 @@
 .projTitle {
   font-family: var(--tf-font-display);
   font-weight: 700;
-  font-size: clamp(30px, 3.3vw, 46px);
-  line-height: 1.04;
+  font-size: clamp(24px, 2.7vw, 37px);
+  line-height: 1.06;
   letter-spacing: -0.032em;
   color: var(--tf-ink);
 }
@@ -690,9 +692,9 @@
 .projBlurb {
   font-family: var(--tf-font-body);
   color: var(--tf-muted);
-  font-size: 16px;
-  line-height: 1.64;
-  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.62;
+  margin-top: 16px;
   max-width: 48ch;
 }
 .projMeta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
@@ -996,16 +998,16 @@
 .lightboxImgZoom { max-width: none; width: auto; height: auto; border-radius: 10px; margin: 0 auto; }
 
 /* ---- shared section scaffolding ---- */
-.section { padding: 96px 36px; }
+.section { padding: 72px 36px; }
 .sectionHead { max-width: 60ch; margin-bottom: 34px; }
 .sectionIntroTitle {
   font-family: var(--tf-font-display);
   font-weight: 700;
-  font-size: clamp(32px, 4.2vw, 54px);
-  line-height: 1.05;
+  font-size: clamp(26px, 3.4vw, 44px);
+  line-height: 1.06;
   letter-spacing: -0.032em;
   color: var(--tf-ink);
-  margin-top: 14px;
+  margin-top: 13px;
 }
 
 /* ---- more projects grid ---- */
@@ -1036,7 +1038,7 @@
   flex: none;
 }
 .miniLogo img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
-.miniName { font-family: var(--tf-font-display); font-weight: 700; font-size: 16.5px; letter-spacing: -0.015em; }
+.miniName { font-family: var(--tf-font-display); font-weight: 700; font-size: 15px; letter-spacing: -0.015em; }
 .miniCat { font-family: var(--tf-font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tf-faint); margin-top: 2px; }
 .miniBlurb { font-family: var(--tf-font-body); color: var(--tf-muted); font-size: 14.5px; line-height: 1.58; flex: 1; }
 .miniFoot { display: flex; align-items: center; margin-top: 18px; }
@@ -1045,7 +1047,7 @@
 
 /* ---- supporting institutions band ---- */
 .instBand { background: #fff; border-top: 1px solid var(--tf-line); border-bottom: 1px solid var(--tf-line); }
-.inst { padding: 80px 36px; }
+.inst { padding: 60px 36px; }
 .instTop { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 34px; }
 .instNote { font-family: var(--tf-font-body); font-size: 15px; color: var(--tf-muted); max-width: 40ch; }
 .instStrip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -1082,7 +1084,7 @@
   user-select: none;
 }
 .studioGrid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
-.studioLead { font-family: var(--tf-font-body); color: var(--tf-ink-2); font-size: clamp(17.5px, 1.55vw, 20px); line-height: 1.62; max-width: 46ch; }
+.studioLead { font-family: var(--tf-font-body); color: var(--tf-ink-2); font-size: clamp(15.5px, 1.3vw, 17.5px); line-height: 1.6; max-width: 46ch; }
 .founders { display: grid; gap: 14px; }
 .founder {
   display: flex;
@@ -1108,7 +1110,7 @@
   font-size: 13.5px;
   letter-spacing: 0.04em;
 }
-.founderName { font-family: var(--tf-font-display); font-weight: 700; font-size: 19px; letter-spacing: -0.015em; color: var(--tf-ink); }
+.founderName { font-family: var(--tf-font-display); font-weight: 700; font-size: 17px; letter-spacing: -0.015em; color: var(--tf-ink); }
 .founderRole { font-family: var(--tf-font-mono); font-size: 10.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--tf-faint); margin-top: 4px; }
 
 /* ---- recognition / awards ---- */
@@ -1118,24 +1120,24 @@
 .recoLogo { height: 26px; margin-bottom: 14px; display: flex; align-items: center; }
 .recoLogo img { height: 100%; width: auto; object-fit: contain; }
 .recoKind { font-family: var(--tf-font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tf-red-ink); }
-.recoHead { font-family: var(--tf-font-display); font-size: clamp(19px, 1.9vw, 24px); font-weight: 700; letter-spacing: -0.02em; color: var(--tf-ink); margin-top: 8px; line-height: 1.15; }
+.recoHead { font-family: var(--tf-font-display); font-size: clamp(16.5px, 1.55vw, 20px); font-weight: 700; letter-spacing: -0.02em; color: var(--tf-ink); margin-top: 8px; line-height: 1.18; }
 .recoOrg { font-family: var(--tf-font-body); font-size: 13.5px; color: var(--tf-muted); margin-top: 7px; line-height: 1.4; }
 .recoYear { font-family: var(--tf-font-mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--tf-faint); margin-top: 8px; }
 
 /* ---- contact ---- */
-.contact { padding: 108px 36px 132px; text-align: center; }
+.contact { padding: 82px 36px 104px; text-align: center; }
 .contactTitle {
   font-family: var(--tf-font-display);
   font-weight: 700;
-  font-size: clamp(40px, 6vw, 82px);
+  font-size: clamp(33px, 4.9vw, 66px);
   line-height: 1.0;
   letter-spacing: -0.036em;
   color: var(--tf-ink);
-  margin-top: 18px;
+  margin-top: 16px;
 }
 .contactTitle .accent,
 .contactTitle .accentGrad { display: block; font-weight: 400; letter-spacing: -0.01em; font-size: 1.06em; margin-top: 4px; }
-.contactSub { font-family: var(--tf-font-body); color: var(--tf-muted); font-size: 17.5px; margin: 22px auto 0; max-width: 46ch; }
+.contactSub { font-family: var(--tf-font-body); color: var(--tf-muted); font-size: 16px; margin: 20px auto 0; max-width: 46ch; }
 .contactCtas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 36px; }
 
 /* ---- footer ---- */
