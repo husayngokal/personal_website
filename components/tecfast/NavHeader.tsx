@@ -7,7 +7,8 @@ import { IconArrowUpRight, IconClose, IconMenu } from './marks';
 
 const LINKS = [
   { href: '#work', label: 'The work' },
-  { href: '#more', label: 'More projects' },
+  { href: '#services', label: 'Services' },
+  { href: '#process', label: 'Process' },
   { href: '#partners', label: 'Partners' },
   { href: '#studio', label: 'Studio' },
   { href: '#contact', label: 'Contact' },

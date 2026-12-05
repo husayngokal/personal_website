@@ -369,6 +369,94 @@ export default function TecFastPage() {
         </section>
       ))}
 
+      {/* ---- What we build & run (capabilities) ---- */}
+      <section id="services" className={styles.servicesBand}>
+        <div className={`${styles.container} ${styles.section}`}>
+          <Reveal className={styles.sectionHead}>
+            <h2 className={styles.sectionIntroTitle}>
+              What we <span className={styles.accent}>build &amp; run.</span>
+            </h2>
+            <p className={styles.sectionLede}>
+              Beyond the flagship platforms, TecFast is a full-stack studio. We design, build and automate software, and we carry the compliance and security weight that regulated work demands, from data-protection law to cyber audits.
+            </p>
+          </Reveal>
+          <Reveal>
+            <div className={styles.capGrid}>
+              <div className={styles.capCol}>
+                <h3 className={styles.capHead}>Build</h3>
+                <ul className={styles.capList}>
+                  <li className={styles.capItem}>App development <span>web, mobile &amp; desktop</span></li>
+                  <li className={styles.capItem}>Website development <span>multilingual, RTL</span></li>
+                  <li className={styles.capItem}>Product &amp; multi-tenant SaaS</li>
+                  <li className={styles.capItem}>ERP development &amp; management</li>
+                  <li className={styles.capItem}>3PL &amp; logistics engineering</li>
+                  <li className={styles.capItem}>AI development <span>agents, OSINT, document automation</span></li>
+                  <li className={styles.capItem}>Automations &amp; RPA <span>browser, workflow, data pipelines</span></li>
+                  <li className={styles.capItem}>White-labelled products</li>
+                </ul>
+              </div>
+              <div className={styles.capCol}>
+                <h3 className={styles.capHead}>Comply &amp; secure</h3>
+                <ul className={styles.capList}>
+                  <li className={styles.capItem}>GDPR-compliant development</li>
+                  <li className={styles.capItem}>PDPL-compliant development</li>
+                  <li className={styles.capItem}>Masking &amp; anonymization layers</li>
+                  <li className={styles.capItem}>Sanctions &amp; watchlist screening</li>
+                  <li className={styles.capItem}>On-prem &amp; air-gapped systems</li>
+                  <li className={styles.capItem}>Cyber audits <span>SOC 1–3, ISO 27001, PCI DSS, HITRUST, CMMC</span></li>
+                </ul>
+              </div>
+              <div className={styles.capCol}>
+                <h3 className={styles.capHead}>Operate</h3>
+                <ul className={styles.capList}>
+                  <li className={styles.capItem}>Department as a Service <span>DaaS</span></li>
+                  <li className={styles.capItem}>Business process outsourcing <span>BPO</span></li>
+                  <li className={styles.capItem}>Managed platforms <span>run, maintain, support</span></li>
+                  <li className={styles.capItem}>Integrations <span>payments, registries, data sources</span></li>
+                  <li className={styles.capItem}>Government &amp; public-sector platforms</li>
+                </ul>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ---- How it works (process) ---- */}
+      <section id="process" className={`${styles.container} ${styles.section}`}>
+        <Reveal className={styles.sectionHead}>
+          <h2 className={styles.sectionIntroTitle}>
+            How it <span className={styles.accent}>works.</span>
+          </h2>
+          <p className={styles.sectionLede}>
+            A tight, senior loop from the first call to a system your team runs on. No brief thrown over a wall, no handover-and-vanish.
+          </p>
+        </Reveal>
+        <Reveal>
+          <div className={styles.processGrid}>
+            <div className={styles.processStep}>
+              <div className={styles.stepNum}>01</div>
+              <h3 className={styles.stepTitle}>Scope</h3>
+              <p className={styles.stepBody}>We map the process, its constraints and the compliance it has to meet, and agree exactly what “done” looks like.</p>
+            </div>
+            <div className={styles.processStep}>
+              <div className={styles.stepNum}>02</div>
+              <h3 className={styles.stepTitle}>Architect</h3>
+              <p className={styles.stepBody}>We design the system with the compliance boundary built in from day one: isolation, masking, audit trails, on-prem where it belongs.</p>
+            </div>
+            <div className={styles.processStep}>
+              <div className={styles.stepNum}>03</div>
+              <h3 className={styles.stepTitle}>Build &amp; ship</h3>
+              <p className={styles.stepBody}>We build in short loops, close to the people who will use it, and deploy where it has to live: cloud, on-prem or air-gapped.</p>
+            </div>
+            <div className={styles.processStep}>
+              <div className={styles.stepNum}>04</div>
+              <h3 className={styles.stepTitle}>Run &amp; scale</h3>
+              <p className={styles.stepBody}>We wire in the registries and data sources, keep it running and grow it, staying accountable for uptime, not just delivery.</p>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
       {/* ---- More projects ---- */}
       <section id="more" className={`${styles.container} ${styles.section}`}>
         <Reveal className={styles.sectionHead}>
