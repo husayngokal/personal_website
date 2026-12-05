@@ -77,6 +77,36 @@ export const fraunces = localFont({
 });
 
 /*
+ * Amir-style stack for the TecFast surface ONLY (applied on .root in
+ * app/tecfast/layout.tsx). Inter (display + body), Instrument Serif (the
+ * italic accent line), JetBrains Mono (eyebrows + meta). Latin subsets,
+ * self-hosted, no build-time Google dependency.
+ */
+export const inter = localFont({
+  src: [{ path: '../fonts/inter-latin-variable.woff2', weight: '400 800', style: 'normal' }],
+  display: 'swap',
+  variable: '--font-inter',
+  adjustFontFallback: false,
+});
+
+export const instrumentSerif = localFont({
+  src: [
+    { path: '../fonts/instrument-serif-latin-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../fonts/instrument-serif-latin-italic.woff2', weight: '400', style: 'italic' },
+  ],
+  display: 'swap',
+  variable: '--font-instrument',
+  adjustFontFallback: false,
+});
+
+export const jetbrainsMono = localFont({
+  src: [{ path: '../fonts/jetbrains-mono-latin-variable.woff2', weight: '400 700', style: 'normal' }],
+  display: 'swap',
+  variable: '--font-jbmono',
+  adjustFontFallback: false,
+});
+
+/*
  * Noto Sans Symbols 2 — Google's typography-grade symbol font that
  * renders the classic printer's manicule (☜ U+261C WHITE LEFT POINTING
  * INDEX) as a real serif-adjacent glyph rather than as a colour emoji.

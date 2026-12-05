@@ -19,7 +19,7 @@ import { useEffect } from 'react';
  *
  * Keep PAPER in step with --tf-paper in tecfast.module.css.
  */
-const PAPER = '#F6F3EA';
+const PAPER = '#F8F6EE';
 
 export function DocumentTheme() {
   useEffect(() => {

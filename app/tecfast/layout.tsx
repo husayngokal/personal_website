@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { saira, fraunces } from '@/app/fonts';
+import { inter, instrumentSerif, jetbrainsMono } from '@/app/fonts';
 import { DocumentTheme } from '@/components/tecfast/DocumentTheme';
 import styles from './tecfast.module.css';
 
@@ -46,13 +46,13 @@ export const metadata: Metadata = {
    near-monochrome editorial palette (see --tf-paper in tecfast.module.css),
    distinct from the personal site's warmer beige. Scoped to this segment. */
 export const viewport: Viewport = {
-  themeColor: '#F6F3EA',
+  themeColor: '#F8F6EE',
   colorScheme: 'light',
 };
 
 export default function TecFastLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`${styles.root} ${saira.variable} ${fraunces.variable}`}>
+    <div className={`${styles.root} ${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}>
       {/* Paper document background for overscroll; self-cleans on nav away. */}
       <DocumentTheme />
       {children}
