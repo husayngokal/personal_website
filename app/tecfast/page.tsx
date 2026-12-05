@@ -504,10 +504,10 @@ export default function TecFastPage() {
               how we’d approach it and what it takes to ship.
             </p>
             <div className={styles.heroCtas} style={{ justifyContent: 'center' }}>
-              <a href="mailto:husayn@husayngokal.com" className={styles.btnPrimary}>
-                husayn@husayngokal.com <IconArrowRight className={styles.arrow} width={16} height={16} />
+              <a href="https://cal.com/tecfast/20min" target="_blank" rel="noopener noreferrer" className={styles.btnPrimary}>
+                Book a 20-min call <IconArrowRight className={styles.arrow} width={16} height={16} />
               </a>
-              <a href="#work" className={styles.btnGhost}>See the work first</a>
+              <a href="mailto:husayn@husayngokal.com" className={styles.btnGhost}>husayn@husayngokal.com</a>
             </div>
           </div>
         </Reveal>
@@ -537,6 +537,7 @@ export default function TecFastPage() {
               </div>
               <div className={styles.footerCol}>
                 <h4>Connect</h4>
+                <a href="https://cal.com/tecfast/20min" target="_blank" rel="noopener noreferrer">Book a call</a>
                 <a href="mailto:husayn@husayngokal.com">Email</a>
                 <a href="https://mpie.husayngokal.com" target="_blank" rel="noopener noreferrer">MPIE demo</a>
                 <Link href="/">husayn gokal.</Link>
