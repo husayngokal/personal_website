@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import styles from '@/app/tecfast/tecfast.module.css';
 import { IconArrowDown, IconArrowRight } from './marks';
-import { MotionToggle } from './MotionToggle';
 
 const BRAND = '/tecfast/brand';
 const SHOTS = '/tecfast/shots';
@@ -64,7 +63,7 @@ export function HeroStage() {
             </div>
             <div className={styles.fcShot}>
               <div className={styles.fcSwap} key={`fr-${idx}`}>
-                <img src={cur.shot} alt={`${cur.name} — ${cur.cat}`} />
+                <img src={cur.shot} alt={`${cur.name}, ${cur.cat}`} />
               </div>
             </div>
           </a>
@@ -110,7 +109,6 @@ export function HeroStage() {
           <a href="#work" className={styles.heroJump}>
             View all projects <IconArrowDown width={13} height={13} />
           </a>
-          <MotionToggle />
         </div>
       </div>
     </>

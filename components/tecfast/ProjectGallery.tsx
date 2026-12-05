@@ -81,13 +81,13 @@ export function ProjectGallery({
             <button
               type="button"
               className={styles.gShotBtn}
-              aria-label={`Inspect ${alt} — ${cur.label} in full screen`}
+              aria-label={`Inspect ${alt}, ${cur.label} in full screen`}
               onClick={() => { setZoomed(false); setLightbox(true); }}
             >
               <div className={styles.gShot} key={idx}>
                 <img
                   src={cur.src}
-                  alt={n > 1 ? `${alt} — ${cur.label} (${idx + 1} of ${n})` : `${alt} — ${cur.label}`}
+                  alt={n > 1 ? `${alt}, ${cur.label} (${idx + 1} of ${n})` : `${alt}, ${cur.label}`}
                   loading="lazy"
                 />
               </div>
@@ -111,7 +111,7 @@ export function ProjectGallery({
         </div>
 
         <div className={styles.gCaptionRow}>
-          <span className={styles.gCaption}>Actual product screen · click to inspect</span>
+          <span className={styles.gCaption}>Actual product screen, click to inspect</span>
           {n > 1 && (
             <div className={styles.gArrows}>
               <button type="button" className={styles.navArrowSm} aria-label="Previous view" onClick={() => go(-1)}>
@@ -130,14 +130,14 @@ export function ProjectGallery({
           className={styles.lightbox}
           role="dialog"
           aria-modal="true"
-          aria-label={`${alt} — ${cur.label}`}
+          aria-label={`${alt}, ${cur.label}`}
           onClick={() => setLightbox(false)}
         >
           <div className={styles.lightboxInner} onClick={(e) => e.stopPropagation()}>
             <div className={styles.lightboxTop}>
               <div className={styles.lightboxMeta}>
                 <span className={styles.lightboxTitle}>{alt}</span>
-                <span className={styles.lightboxSub}>{cur.label}{n > 1 ? ` · ${idx + 1} / ${n}` : ''}</span>
+                <span className={styles.lightboxSub}>{cur.label}{n > 1 ? `, ${idx + 1} / ${n}` : ''}</span>
               </div>
               <div className={styles.lightboxControls}>
                 {n > 1 && (
@@ -175,7 +175,7 @@ export function ProjectGallery({
             <div className={`${styles.lightboxBody} ${zoomed ? styles.lightboxBodyZoom : ''}`}>
               <img
                 src={cur.src}
-                alt={`${alt} — ${cur.label}`}
+                alt={`${alt}, ${cur.label}`}
                 className={zoomed ? styles.lightboxImgZoom : styles.lightboxImg}
               />
             </div>

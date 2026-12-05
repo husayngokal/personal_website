@@ -147,28 +147,16 @@
   margin: 0 auto;
   padding: 15px 36px;
 }
-.brand { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
-.brandMark { height: 24px; width: auto; display: block; flex: none; transition: transform 0.2s var(--tf-ease); }
-.brand:hover .brandMark { transform: scale(1.04); }
-.brandDivider { width: 1px; height: 18px; background: var(--tf-line-2); flex: none; }
+.brand { display: inline-flex; align-items: center; gap: 11px; min-width: 0; }
+.brandMark { height: 25px; width: auto; display: block; flex: none; transition: transform 0.2s var(--tf-ease); }
+.brand:hover .brandMark { transform: scale(1.03); }
 .brandText {
   font-family: var(--tf-font-display);
-  font-weight: 700;
-  font-size: 15.5px;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
   color: var(--tf-ink);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   white-space: nowrap;
-}
-.brandDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--tf-red);
-  box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.16);
-  animation: tfPulseDot 2.8s ease-in-out infinite;
 }
 .navLinks { display: flex; align-items: center; gap: 28px; }
 .navLinks a {
@@ -199,9 +187,9 @@
 
 .menuBtn {
   display: none;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   border: 1px solid var(--tf-line-2);
   background: var(--tf-card);
   color: var(--tf-ink);
@@ -421,19 +409,21 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.navArrows { display: flex; gap: 6px; }
+/* connected segmented prev/next (squared, not circular) */
+.navArrows { display: inline-flex; border: 1px solid var(--tf-line-2); border-radius: 10px; overflow: hidden; background: var(--tf-card); }
 .navArrow {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--tf-line-2);
-  background: var(--tf-card);
+  width: 42px;
+  height: 34px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
   display: grid;
   place-items: center;
   color: var(--tf-ink);
-  transition: background 0.18s var(--tf-ease), border-color 0.18s var(--tf-ease), color 0.18s var(--tf-ease);
+  transition: background 0.18s var(--tf-ease), color 0.18s var(--tf-ease);
 }
-.navArrow:hover { background: var(--tf-ink); color: var(--tf-card); border-color: var(--tf-ink); }
+.navArrow + .navArrow { border-left: 1px solid var(--tf-line); }
+.navArrow:hover { background: var(--tf-ink); color: var(--tf-card); }
 
 /* ---- hero footer: single-row 6-tab segmented switcher ---- */
 .heroFoot { grid-column: 1 / -1; margin-top: 12px; }
@@ -484,7 +474,7 @@
   border: 1px solid var(--tf-line);
   flex: none;
 }
-.stageMeta .li { width: 42px; height: 42px; border-radius: 50%; }
+.stageMeta .li { width: 42px; height: 42px; border-radius: 11px; }
 .li img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
 .logoItem .lt {
   font-family: var(--tf-font-display);
@@ -898,19 +888,20 @@
   padding: 0 4px;
 }
 .gCaption { font-family: var(--tf-font-mono); font-size: 10.5px; letter-spacing: 0.05em; color: var(--tf-faint); }
-.gArrows { display: flex; gap: 8px; }
+.gArrows { display: inline-flex; border: 1px solid var(--tf-line-2); border-radius: 10px; overflow: hidden; background: rgba(255, 255, 255, 0.9); }
 .navArrowSm {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid var(--tf-line-2);
-  background: rgba(255, 255, 255, 0.9);
+  width: 40px;
+  height: 32px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
   display: grid;
   place-items: center;
   color: var(--tf-ink);
-  transition: background 0.18s var(--tf-ease), border-color 0.18s var(--tf-ease), color 0.18s var(--tf-ease);
+  transition: background 0.18s var(--tf-ease), color 0.18s var(--tf-ease);
 }
-.navArrowSm:hover { background: var(--tf-ink); color: #fff; border-color: var(--tf-ink); }
+.navArrowSm + .navArrowSm { border-left: 1px solid var(--tf-line); }
+.navArrowSm:hover { background: var(--tf-ink); color: #fff; }
 
 /* ---- Fullscreen Interactive Lightbox ---- */
 .lightbox {
@@ -977,7 +968,7 @@
 .lightboxClose {
   width: 34px;
   height: 34px;
-  border-radius: 50%;
+  border-radius: 9px;
   border: 1px solid rgba(17, 27, 34, 0.16);
   background: #fff;
   display: grid;
@@ -1190,15 +1181,12 @@
 /* ---- keyframes ---- */
 @keyframes tfOrbDrift1 { from { transform: translate(0, 0) scale(1); } to { transform: translate(54px, 36px) scale(1.08); } }
 @keyframes tfOrbDrift2 { from { transform: translate(0, 0) scale(1); } to { transform: translate(-44px, -36px) scale(1.06); } }
-@keyframes tfPulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.18); opacity: 0.78; } }
 @keyframes tfShotSwap { from { opacity: 0; transform: translate(32px, 8px) scale(0.975); } to { opacity: 1; transform: none; } }
 @keyframes tfShotFade { from { opacity: 0; transform: scale(1.015); } to { opacity: 1; transform: none; } }
 
 /* ---- paused / reduced motion ---- */
-:global(html[data-tf-paused]) .orb,
-:global(html[data-tf-paused]) .brandDot { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
-  .orb, .brandDot { animation: none !important; }
+  .orb { animation: none !important; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .floatCard, .btnPrimary, .btnGhost, .arrow, .gFrame { transition: none; transform: none; }
   .fcSwap, .fcSwapFade, .gShot { animation: none; }

@@ -27,17 +27,13 @@ export function NavHeader() {
   return (
     <div className={styles.navTop}>
       <nav className={styles.nav} aria-label="TecFast Ventures">
-        <Link href="/tecfast" className={styles.brand} aria-label="TecFast Ventures — home">
+        <Link href="/tecfast" className={styles.brand} aria-label="TecFast Ventures home">
           <img
             src="/tecfast/brand/tfv-mark-dark.png"
             alt="TFV"
             className={styles.brandMark}
           />
-          <span className={styles.brandDivider} aria-hidden />
-          <span className={styles.brandText}>
-            TecFast Ventures
-            <span className={styles.brandDot} aria-hidden />
-          </span>
+          <span className={styles.brandText}>TecFast Ventures</span>
         </Link>
 
         <div className={`${styles.navLinks} ${styles.navLinksHideMobile}`}>

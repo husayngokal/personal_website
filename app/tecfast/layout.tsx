@@ -11,9 +11,9 @@ import styles from './tecfast.module.css';
  * ChromeGate withholds the personal site's paper nav/search on /tecfast.
  */
 
-const TF_TITLE = 'TecFast Ventures — Software & AI for regulated industries';
+const TF_TITLE = 'TecFast Ventures | Software & AI for regulated industries';
 const TF_DESCRIPTION =
-  'Compliance-grade software and AI for regulated industries — the platforms marine surveyors, underwriters, flag-State registries and customs authorities actually run on. Real systems, built and shipped by TecFast Ventures.';
+  'Compliance-grade software and AI for regulated industries. The platforms marine surveyors, underwriters, flag-State registries and customs authorities actually run on. Real systems, built and shipped by TecFast Ventures.';
 
 export const metadata: Metadata = {
   title: {

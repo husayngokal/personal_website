@@ -9,7 +9,7 @@ import { IconArrowDown, IconArrowUpRight } from '@/components/tecfast/marks';
 import styles from './tecfast.module.css';
 
 export const metadata = {
-  title: { absolute: 'TecFast Ventures — Software & AI for regulated industries' },
+  title: { absolute: 'TecFast Ventures | Software & AI for regulated industries' },
 };
 
 const BRAND = '/tecfast/brand';
@@ -46,7 +46,7 @@ const PROJECTS: Project[] = [
     cat: 'Marine survey platform',
     status: 'build',
     blurb:
-      'A multi-tenant platform for marine warranty and casualty surveyors — job intake, structured field capture on site, and clean report generation in one place, with strict per-tenant data isolation so each firm’s work stays its own.',
+      'A multi-tenant platform for marine warranty and casualty surveyors. Job intake, structured field capture on site, and clean report generation in one place, with strict per-tenant data isolation so each firm’s work stays its own.',
     chips: ['Next.js', 'Postgres RLS', 'Multi-tenant', 'AI reports'],
     link: { kind: 'request' },
     views: [{ label: 'Survey Workspace', src: `${SHOTS}/datum.webp` }],
@@ -66,7 +66,7 @@ const PROJECTS: Project[] = [
     cat: 'Marine war-risk underwriting',
     status: 'build',
     blurb:
-      'A quote-to-bind workflow for marine war, strikes and political-risk cover — structured submissions, voyage war-zones, rating and documents, with an AI agent assisting the underwriter. A spreadsheet-and-email process becomes one auditable pipeline.',
+      'A quote-to-bind workflow for marine war, strikes and political-risk cover. Structured submissions, voyage war-zones, rating and documents, with an AI agent assisting the underwriter. A spreadsheet and email process becomes one auditable pipeline.',
     chips: ['NestJS', 'TypeScript', 'AI agent', 'Underwriting'],
     link: { kind: 'request' },
     views: [
@@ -87,10 +87,10 @@ const PROJECTS: Project[] = [
     markClass: 'seal',
     line1: 'Every device.',
     accent: 'Declared & cleared.',
-    cat: 'Customs enforcement — demonstrator',
+    cat: 'Customs enforcement demonstrator',
     status: 'live',
     blurb:
-      'A mobile-phone import-duty enforcement platform — public IMEI lookup, device declaration and mobile-money payment, and a customs console for census, fraud, enforcement and compliance. A bilingual (FR / EN) stage-one demonstrator on simulated data.',
+      'A mobile-phone import-duty enforcement platform with public IMEI lookup, device declaration and mobile-money payment, plus a customs console for census, fraud, enforcement and compliance. A bilingual (FR / EN) stage-one demonstrator on simulated data.',
     chips: ['Go', 'IMEI / customs', 'Mobile money', 'FR / EN'],
     link: { kind: 'live', href: 'https://mpie.husayngokal.com', label: 'mpie.husayngokal.com' },
     views: [
@@ -114,7 +114,7 @@ const PROJECTS: Project[] = [
     cat: 'Spread-mooring analysis',
     status: 'build',
     blurb:
-      'A quasi-static spread-mooring workbench — a catenary solver, vessel equilibrium under wind, current and waves, per-line tensions and safety factors to API RP 2SK, intact and damaged conditions, a 360° capability rose and one-click report export. Built to replace costly per-seat incumbent tools.',
+      'A quasi-static spread-mooring workbench with a catenary solver, vessel equilibrium under wind, current and waves, per-line tensions and safety factors to API RP 2SK, intact and damaged conditions, a 360° capability rose and one-click report export. Built to replace costly per-seat incumbent tools.',
     chips: ['React', 'Catenary solver', 'API RP 2SK', 'Windows app'],
     link: { kind: 'request' },
     views: [
@@ -160,7 +160,7 @@ const PROJECTS: Project[] = [
     cat: 'On-prem due-diligence',
     status: 'build',
     blurb:
-      'A risk-matrix portal for vessel pre-registration due diligence — Equasis, UN / UK / US / EU sanctions and shadow-fleet checks, weighted scoring and an AI OSINT sanity check — running on-premises inside the organisation’s own network.',
+      'A risk-matrix portal for vessel pre-registration due diligence. Equasis, UN / UK / US / EU sanctions and shadow-fleet checks, weighted scoring and an AI OSINT sanity check, all running on-premises inside the organisation’s own network.',
     chips: ['On-prem', 'Sanctions screening', 'AI OSINT', 'Scoring'],
     link: { kind: 'request' },
     views: [{ label: 'Due-Diligence Report', src: `${SHOTS}/risk.webp` }],
@@ -183,7 +183,7 @@ const MORE = [
     href: 'https://constellationms.com',
     shot: `${SHOTS}/constellation.webp`,
     blurb:
-      'A multilingual marketing and services site in production — content-managed, fast and built to run in several languages including right-to-left.',
+      'A multilingual marketing and services site in production, content-managed, fast and built to run in several languages including right-to-left.',
   },
   {
     key: 'yacht',
@@ -194,7 +194,7 @@ const MORE = [
     href: 'https://theyachtsurveyors.com',
     shot: `${SHOTS}/yacht.webp`,
     blurb:
-      'A production marketing site for a yacht-survey practice — the same content-managed, multilingual foundation, tuned to its own brand.',
+      'A production marketing site for a yacht-survey practice on the same content-managed, multilingual foundation, tuned to its own brand.',
   },
   {
     key: 'fujairah',
@@ -205,7 +205,7 @@ const MORE = [
     href: 'https://shipsurveyorsfujairah.com',
     shot: `${SHOTS}/fujairah.webp`,
     blurb:
-      'An independent marine-surveying practice in Fujairah, UAE — a fast, content-managed site covering cargo, hull, bunker and offshore survey services.',
+      'An independent marine-surveying practice in Fujairah, UAE, with a fast, content-managed site covering cargo, hull, bunker and offshore survey services.',
   },
 ];
 
@@ -255,11 +255,6 @@ export default function TecFastPage() {
             <div className={styles.heroGrid}>
               <div className={styles.heroCopy}>
                 <Reveal>
-                  <span className={`${styles.eyebrow} ${styles.red}`}>
-                    Dubai, UAE · Compliance-grade software &amp; AI
-                  </span>
-                </Reveal>
-                <Reveal delay={60}>
                   <h1 className={styles.heroTitle}>
                     Software for
                     <span className={styles.accentGrad}>regulated industries.</span>
@@ -267,7 +262,7 @@ export default function TecFastPage() {
                 </Reveal>
                 <Reveal delay={120}>
                   <p className={styles.heroSub}>
-                    We build the platforms compliance-heavy teams — marine surveyors, underwriters, flag-State registries, customs authorities — actually run on. Real, seriously engineered systems: some live, most in active build.
+                    We build the platforms that compliance-heavy teams actually run on: marine surveyors, underwriters, flag-State registries, customs authorities. Real, seriously engineered systems, some live and most in active build.
                   </p>
                 </Reveal>
                 <Reveal delay={180}>
@@ -310,7 +305,6 @@ export default function TecFastPage() {
       {/* ---- Explore intro ---- */}
       <section id="work" className={`${styles.container} ${styles.exploreIntro}`}>
         <Reveal>
-          <span className={styles.eyebrow}>Selected work · 06 flagship systems</span>
           <h2 className={styles.exploreTitle}>
             <span className={styles.exploreLine1}>Explore the platforms.</span>
             <span className={styles.exploreLine2}>Inspect the interfaces.</span>
@@ -331,7 +325,6 @@ export default function TecFastPage() {
             <div className={styles.worldTopBar}>
               <div className={styles.projIndex}>
                 <span className={styles.num}>{String(i + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}</span>
-                <span className={styles.projIndexSep} aria-hidden>·</span>
                 <span>{p.cat}</span>
               </div>
               <StatusTag status={p.status} />
@@ -347,7 +340,7 @@ export default function TecFastPage() {
                     <span className={styles.projWord}>{p.name}</span>
                   </div>
                   <h2 className={styles.projTitle}>
-                    <span className={styles.srOnly}>{p.name} — </span>
+                    <span className={styles.srOnly}>{p.name}: </span>
                     {p.line1}
                     <span className={styles.worldAccent}>{p.accent}</span>
                   </h2>
@@ -366,7 +359,7 @@ export default function TecFastPage() {
                 <Reveal delay={90}>
                   <ProjectGallery
                     views={p.views}
-                    alt={`${p.name} — ${p.line1} ${p.accent}`}
+                    alt={`${p.name}: ${p.line1} ${p.accent}`}
                     fit={p.fit}
                   />
                 </Reveal>
@@ -379,7 +372,6 @@ export default function TecFastPage() {
       {/* ---- More projects ---- */}
       <section id="more" className={`${styles.container} ${styles.section}`}>
         <Reveal className={styles.sectionHead}>
-          <span className={styles.eyebrow}>Shipped &amp; live</span>
           <h2 className={styles.sectionIntroTitle}>
             More from <span className={styles.accent}>the studio.</span>
           </h2>
@@ -389,7 +381,7 @@ export default function TecFastPage() {
             <Reveal key={m.key}>
               <a className={styles.miniCard} href={m.href} target="_blank" rel="noopener noreferrer">
                 <div className={styles.miniShot}>
-                  <img src={m.shot} alt={`${m.name} — live site`} loading="lazy" />
+                  <img src={m.shot} alt={`${m.name} live site`} loading="lazy" />
                 </div>
                 <div className={styles.miniHead}>
                   <span className={styles.miniLogo}><img src={m.logo} alt="" /></span>
@@ -415,7 +407,6 @@ export default function TecFastPage() {
         <div className={`${styles.container} ${styles.inst}`}>
           <Reveal className={styles.instTop}>
             <div>
-              <span className={styles.eyebrow}>Partners &amp; platforms</span>
               <h2 className={styles.sectionIntroTitle} style={{ fontSize: 'clamp(30px, 3.6vw, 44px)' }}>
                 Teams we build <span className={styles.accentR}>for &amp; with.</span>
               </h2>
@@ -451,7 +442,6 @@ export default function TecFastPage() {
           className={styles.studioWatermark}
         />
         <Reveal className={styles.sectionHead}>
-          <span className={styles.eyebrow}>The studio</span>
           <h2 className={styles.sectionIntroTitle}>
             Who’s behind <span className={styles.accent}>the work.</span>
           </h2>
@@ -459,7 +449,7 @@ export default function TecFastPage() {
         <Reveal>
           <div className={styles.studioGrid}>
             <p className={styles.studioLead}>
-              TecFast Ventures is a software studio that designs, builds and runs compliance-grade software and AI for teams in regulated industries. Founded in 2025, we work as a small senior team — close to the people who use what we ship, and accountable for keeping it running.
+              TecFast Ventures is a software studio that designs, builds and runs compliance-grade software and AI for teams in regulated industries. Founded in 2025, we work as a small senior team, close to the people who use what we ship and accountable for keeping it running.
             </p>
             <div className={styles.founders}>
               <div className={styles.founder}>
@@ -484,7 +474,6 @@ export default function TecFastPage() {
       {/* ---- Recognition / awards ---- */}
       <section id="recognition" className={`${styles.container} ${styles.section}`} style={{ paddingTop: 0 }}>
         <Reveal className={styles.sectionHead}>
-          <span className={`${styles.eyebrow} ${styles.red}`}>Awards &amp; recognition</span>
           <h2 className={styles.sectionIntroTitle} style={{ fontSize: 'clamp(30px, 3.6vw, 44px)' }}>
             On the <span className={styles.accentR}>record.</span>
           </h2>
@@ -522,7 +511,6 @@ export default function TecFastPage() {
       {/* ---- Contact ---- */}
       <section id="contact" className={`${styles.container} ${styles.contact}`}>
         <Reveal>
-          <span className={styles.eyebrow} style={{ justifyContent: 'center' }}>Start a project</span>
           <h2 className={styles.contactTitle}>
             What should we <span className={styles.accentGrad}>build next?</span>
           </h2>
@@ -552,7 +540,7 @@ export default function TecFastPage() {
             <div className={styles.footerBrand}>
               <img src="/tecfast/brand/tfv-mark-dark.png" alt="TFV" className={styles.footerMark} />
               <span className={styles.footerTag}>
-                © {new Date().getFullYear()} TecFast Ventures — software &amp; AI for regulated industries.
+                © {new Date().getFullYear()} TecFast Ventures. Software &amp; AI for regulated industries.
               </span>
             </div>
             <div className={styles.footerLinks}>
