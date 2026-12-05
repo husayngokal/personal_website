@@ -1,158 +1,326 @@
 import Link from 'next/link';
 import { Reveal } from '@/components/tecfast/Reveal';
-import { SpotlightCard } from '@/components/tecfast/SpotlightCard';
-import {
-  IconBolt, IconCode, IconShield, IconChat, IconCube, IconSpark, IconCompass, IconArrowRight,
-} from '@/components/tecfast/marks';
+import { TfLogo } from '@/components/tecfast/TfLogo';
+import { MotionToggle } from '@/components/tecfast/MotionToggle';
+import { IconArrowRight } from '@/components/tecfast/marks';
 import styles from './tecfast.module.css';
 
 /*
- * TecFast — company landing page (first pass).
+ * TecFast Ventures — company homepage (light-editorial direction).
  *
- * A full company homepage, equal weight across positioning, services,
- * work, the founders, and contact. The look is a deliberate break from the
- * personal site: dark, animated, product-register. It is TOKEN-DRIVEN, so
- * when the real TecFast logo / palette lands, retuning the tokens at the
- * top of tecfast.module.css re-skins all of this without touching the
- * structure here.
+ * A maritime-grade software & AI studio. The look is a deliberate break from
+ * the loud dark studio deck: near-monochrome ink on cool paper, Saira +
+ * Fraunces-italic display, one disciplined motion idea (the comet rides its
+ * orbit; red is reserved for ignition). TOKEN-DRIVEN — retune the tokens at
+ * the top of tecfast.module.css to re-skin without moving structure.
  *
- * HONESTY / PLACEHOLDERS: no products, clients, or performance numbers are
- * invented. The "Work" section is intentionally empty (WORK = []) and shows
- * a placeholder until the real venture list is supplied. Founder bios,
- * service copy, and the contact address are first-draft placeholders marked
- * for replacement. Nothing here claims to be a finished record.
+ * HONESTY: the work shown is real (the studio's maritime + AI portfolio),
+ * but framed conservatively — no client/tenant names, no invented metrics.
+ * Live links are used only for genuinely public deployments; everything else
+ * is "on request". Product screenshots are not yet wired (the owner supplies
+ * them); feature media uses labelled posters until then. Musab's bio and the
+ * contact address are placeholders, clearly marked, pending real details.
+ *
+ * Open disclosure calls still with the owner are noted beside the items they
+ * affect (see the `flag` notes) rather than silently decided here.
  */
 
-export const metadata = { title: { absolute: 'TecFast Ventures — Software studio and venture builder' } };
+export const metadata = {
+  title: { absolute: 'TecFast Ventures — Maritime-grade software & AI studio' },
+};
 
-/* ---- Content (first-draft; edit freely) ----------------------------- */
+const BRAND = '/tecfast/brand';
+
+/* ---- Content ------------------------------------------------------- */
 
 const STACK = [
-  'TypeScript', 'Python', 'Next.js', 'React Native', 'Node', 'Postgres',
-  'LLM agents', 'MCP', 'Tool use', 'RAG', 'AWS', 'Vercel', 'Supabase', 'Rust',
+  'Marine survey', 'War-risk underwriting', 'Flag-State AI', 'Mooring analysis',
+  'Vessel registries', 'LLM agents', 'MCP', 'Local PII shields', 'Multi-tenant SaaS',
+  'Postgres RLS', 'TypeScript', 'NestJS', 'Next.js', 'Go', 'Payload CMS', 'On-prem',
 ];
 
-const SERVICES = [
+/* Lead features — a logo, a real (conservatively framed) description, media. */
+const FEATURES = [
   {
-    icon: IconCode,
-    title: 'Product engineering',
-    body: 'Full-stack web and mobile, from a blank repo to something in users’ hands. We own the build, not just the advice.',
-    tags: ['Web', 'Mobile', 'APIs'],
+    key: 'datum',
+    logo: `${BRAND}/datum.png`,
+    name: 'Datum',
+    cat: 'Marine survey platform',
+    status: 'build' as const,
+    blurb:
+      'A multi-tenant platform for marine warranty and casualty surveyors: job intake, structured field capture on site, and clean report generation in one place. Strict per-tenant data isolation at the database layer so each firm’s work stays its own.',
+    chips: ['Next.js', 'Postgres RLS', 'Multi-tenant', 'Field capture'],
+    link: { kind: 'request' as const },
   },
   {
-    icon: IconSpark,
-    title: 'AI and agents',
-    body: 'LLM products that actually do work: tool use, MCP, retrieval, and the autonomy layer around them. Where most of our thesis lives.',
-    tags: ['Agents', 'MCP', 'Autonomy'],
+    key: 'slipwise',
+    logo: `${BRAND}/slipwise/slipwise-mark.png`,
+    name: 'Slipwise',
+    cat: 'Marine war-risk underwriting',
+    status: 'build' as const,
+    blurb:
+      'A quote-to-bind workflow for marine war, strikes and political-risk cover: structured submissions, rating, and the documents that come out the other side — turning a spreadsheet-and-email process into one auditable system.',
+    chips: ['NestJS', 'TypeScript', 'Underwriting', 'Workflow'],
+    link: { kind: 'request' as const },
   },
   {
-    icon: IconCompass,
-    title: 'Consulting and architecture',
-    body: 'Fractional engineering leadership and system design for teams that need senior judgement before they commit to a direction.',
-    tags: ['B2B', 'B2C', 'Advisory'],
-  },
-  {
-    icon: IconCube,
-    title: 'MVP to scale',
-    body: 'Validate fast, then harden. We ship a sharp first version and stay on to grow it rather than handing over a prototype that rots.',
-    tags: ['Prototype', 'Launch', 'Grow'],
-  },
-  {
-    icon: IconShield,
-    title: 'Security and reliability',
-    body: 'Secure-by-default engineering from a security background: auth, data handling, and the review that keeps a launch from becoming a liability.',
-    tags: ['AppSec', 'Review', 'Hardening'],
-  },
-  {
-    icon: IconChat,
-    title: 'Content and growth',
-    body: 'The story around the software: a podcast, writing, and go-to-market that treats distribution as part of the build, not an afterthought.',
-    tags: ['Podcast', 'Content', 'GTM'],
+    key: 'mpie',
+    logo: `${BRAND}/mpie.svg`,
+    name: 'MPIE',
+    cat: 'Maritime registry — demonstrator',
+    status: 'live' as const,
+    blurb:
+      'A vessel registry and inspection platform built as a working demonstrator on simulated data: registration, survey and inspection records, and the reporting a maritime administration needs. A reference build, not a live registry.',
+    chips: ['Go', 'Registry', 'Inspection', 'Demonstrator'],
+    link: { kind: 'live' as const, href: 'https://mpie.husayngokal.com', label: 'mpie.husayngokal.com' },
   },
 ];
 
-/* Ventures / selected work. Intentionally empty until the real list is
-   supplied (user is sending it separately). When populated, each item is
-   { mark, name, category, status: 'live' | 'building', blurb, href? }. */
-const WORK: {
-  mark: string; name: string; category: string;
-  status: 'live' | 'building'; blurb: string; href?: string;
-}[] = [];
+/* Secondary grid — more from the studio. */
+const MINI = [
+  {
+    key: 'adoms',
+    logo: `${BRAND}/adoms.jpeg`,
+    name: 'ADOMS Endorsements',
+    cat: 'Flag-State certificate AI',
+    status: 'build' as const,
+    blurb:
+      'Automates seafarer certificate-of-competency endorsements for a flag-State registry. A local PII shield masks personal data before anything reaches a model and restores it after, so names and document numbers never leave the perimeter.',
+    link: { kind: 'request' as const },
+  },
+  {
+    key: 'kedge',
+    logo: `${BRAND}/kedge.png`,
+    name: 'Kedge',
+    cat: 'Mooring & jack-up analysis',
+    status: 'build' as const,
+    blurb:
+      'An in-house mooring-restraint and jack-up site-assessment workbench for the surveyors who use it daily — built to replace costly per-seat incumbent tools with something the team owns and can extend.',
+    link: { kind: 'request' as const },
+  },
+  {
+    key: 'riskmatrix',
+    logo: null,
+    initials: 'RM',
+    name: 'Risk Matrix Portal',
+    cat: 'On-prem risk assessment',
+    status: 'build' as const,
+    blurb:
+      'A risk-matrix scoring and assessment portal deployed on-premise: structured inputs, weighted scoring, and a clear read on where exposure sits — running inside the organisation’s own network.',
+    link: { kind: 'request' as const },
+  },
+];
 
-const PROCESS = [
-  { title: 'Scope', body: 'A short, paid discovery that turns a fuzzy ask into a build you can actually commit to: the problem, the smallest valuable version, and a fixed first milestone.' },
-  { title: 'Design', body: 'Architecture and interface decided together before a line of product code. You see the shape, the trade-offs, and the plan, not a surprise at the end.' },
-  { title: 'Build', body: 'Weekly, visible progress in a real environment. You are never guessing how it is going: the work is in front of you as it moves.' },
-  { title: 'Ship and iterate', body: 'We launch, watch how it behaves with real users, and keep going. The relationship is built to continue, not to end at handover.' },
+/* Shipped & live — genuinely public production sites. */
+const LIVE = [
+  {
+    key: 'constellation',
+    logo: `${BRAND}/constellation.png`,
+    name: 'Constellation Marine Services',
+    cat: 'Multilingual production site',
+    host: 'constellationms.com',
+    href: 'https://constellationms.com',
+    blurb:
+      'A multilingual marketing and services site in production — content-managed, fast, and built to run in several languages including right-to-left.',
+    chips: ['Next.js', 'Payload CMS', '5 languages', 'RTL'],
+  },
+  {
+    key: 'yacht',
+    logo: `${BRAND}/yacht.png`,
+    name: 'The Yacht Surveyors',
+    cat: 'Multilingual production site',
+    host: 'theyachtsurveyors.com',
+    href: 'https://theyachtsurveyors.com',
+    blurb:
+      'A production marketing site for a yacht-survey practice: the same content-managed, multilingual foundation, tuned to its own brand and audience.',
+    chips: ['Next.js', 'Payload CMS', 'Multilingual', 'CMS'],
+  },
+];
+
+const APPROACH = [
+  {
+    title: 'Scope the real problem',
+    body: 'Most of this work replaces a spreadsheet, an inbox, or a tool that costs too much per seat. We start by learning the actual process — the survey, the endorsement, the bind — before proposing software, so the first version solves something real.',
+  },
+  {
+    title: 'Design the system',
+    body: 'Architecture and interface decided together, up front: data model, tenancy, where the AI sits, and where personal data must never go. You see the shape and the trade-offs before product code is written.',
+  },
+  {
+    title: 'Ship fast, in the open',
+    body: 'Weekly, visible progress in a real environment. An internal agent backbone (our “Ultimate Brain”) takes the repetitive engineering off the critical path, so a small team ships at a pace that usually needs a larger one.',
+  },
+  {
+    title: 'Run it in production',
+    body: 'We stay on past launch — hosting, hardening, and the next iteration. Several of these systems are already live or in private pilot; the relationship is built to continue, not to end at handover.',
+  },
 ];
 
 const FOUNDERS = [
   {
     initials: 'HG',
     name: 'Husayn Gokal',
-    role: 'Founder, engineering and AI',
-    bio: 'Builds across software, AI, and security. Writes and ships in the open at husayngokal.com. Leads product engineering and the agent work at TecFast Ventures.',
+    role: 'Engineering & AI',
+    alt: false,
+    bio: 'Builds across software, AI and security, with a focus on maritime-grade systems — survey platforms, flag-State AI, and the agent tooling underneath them. Writes and ships in the open at husayngokal.com.',
+    flag: null as string | null,
   },
   {
     initials: 'M',
     name: 'Musab',
-    role: 'Co-founder, delivery and business',
-    bio: 'Long-time collaborator and co-founder. Runs delivery, client relationships, and the business side so the engineering can stay focused. [Bio placeholder, send me the details.]',
+    role: 'Delivery & business',
+    alt: true,
+    bio: 'Co-founder and long-time collaborator. Runs delivery, client relationships and the commercial side so the engineering stays focused.',
+    flag: 'Placeholder bio — send the real details to replace this.',
   },
 ];
 
+/* ---- helpers ------------------------------------------------------- */
+function StatusTag({ status }: { status: 'live' | 'build' }) {
+  return (
+    <span className={`${styles.status} ${status === 'live' ? styles.live : styles.build}`}>
+      {status === 'live' ? 'Live demo' : 'In build'}
+    </span>
+  );
+}
+
+function WorkLink({ link }: { link: { kind: 'live'; href: string; label: string } | { kind: 'request' } }) {
+  if (link.kind === 'live') {
+    return (
+      <a className={styles.linkLive} href={link.href} target="_blank" rel="noopener noreferrer">
+        {link.label} <IconArrowRight className={styles.arrow} width={15} height={15} />
+      </a>
+    );
+  }
+  return <span className={styles.linkMuted}>Live walkthrough on request</span>;
+}
+
+/* ---- page ---------------------------------------------------------- */
 export default function TecFastPage() {
   return (
     <>
       {/* ---- Nav --------------------------------------------------- */}
       <div className={styles.navTop}>
         <nav className={styles.nav} aria-label="TecFast Ventures">
-          <Link href="/tecfast" className={styles.wordmark}>
-            TF<span className={styles.wordmarkFast}>V</span><span className={styles.wordmarkDot}>.</span>
+          <Link href="/tecfast" className={styles.brand} aria-label="TecFast Ventures — home">
+            <TfLogo className={styles.brandGlyph} />
+            <span className={styles.brandText}>
+              TecFast Ventures <span className={styles.liveDot} aria-hidden />
+            </span>
           </Link>
           <div className={`${styles.navLinks} ${styles.navLinksHideMobile}`}>
-            <a href="#services">Services</a>
             <a href="#work">Work</a>
+            <a href="#approach">Approach</a>
             <a href="#studio">Studio</a>
             <a href="#contact">Contact</a>
           </div>
-          <a href="#contact" className={styles.navCta}>
-            Start a project <IconArrowRight className={styles.arrow} />
-          </a>
+          <div className={styles.navRight}>
+            <span className={styles.hideMobile}><MotionToggle /></span>
+            <a href="#contact" className={styles.pill}>
+              Let’s talk <IconArrowRight className={styles.arrow} width={16} height={16} />
+            </a>
+          </div>
         </nav>
       </div>
 
       {/* ---- Hero -------------------------------------------------- */}
-      <header className={`${styles.container} ${styles.hero}`}>
-        <Reveal>
-          <span className={styles.heroPill}>
-            <span className={styles.heroPillDot} aria-hidden />
-            TecFast Ventures
-            <span className={styles.heroPillTag}>B2B + B2C</span>
-          </span>
-        </Reveal>
-        <Reveal delay={60}>
-          <h1 className={styles.heroTitle}>
-            We build and ship the software other teams only <span className={styles.gradText}>prototype</span>.
-          </h1>
-        </Reveal>
-        <Reveal delay={120}>
-          <p className={styles.heroSub}>
-            TecFast Ventures is a software studio and venture builder. We take
-            AI-native products from idea to launch, build for clients, and stay on
-            to grow them. Engineering, agents, and the systems around them.
-          </p>
-        </Reveal>
-        <Reveal delay={180}>
-          <div className={styles.heroCtas}>
-            <a href="#contact" className={styles.btnPrimary}>
-              Start a project <IconArrowRight className={styles.arrow} />
-            </a>
-            <a href="#work" className={styles.btnGhost}>
-              See what we build
-            </a>
+      <header className={`${styles.container}`}>
+        <div className={styles.hero}>
+          <div className={styles.heroCopy}>
+            <Reveal>
+              <span className={`${styles.eyebrow} ${styles.heroEyebrow}`}>
+                Maritime-grade software &amp; AI · Est. 2025
+              </span>
+            </Reveal>
+            <Reveal delay={60}>
+              <h1 className={styles.heroTitle}>
+                Maritime software,{' '}
+                <span className={styles.accent}>shipped fast.</span>
+              </h1>
+            </Reveal>
+            <Reveal delay={120}>
+              <p className={styles.heroSub}>
+                TecFast Ventures is a software and AI studio. We build the
+                platforms maritime surveyors, underwriters and registries
+                actually run on — then stay on to grow them. Real systems, in
+                production, not prototypes.
+              </p>
+            </Reveal>
+            <Reveal delay={180}>
+              <div className={styles.heroCtas}>
+                <a href="#work" className={styles.btnPrimary}>
+                  See the work <IconArrowRight className={styles.arrow} width={16} height={16} />
+                </a>
+                <a href="#approach" className={styles.btnGhost}>How we ship fast</a>
+              </div>
+            </Reveal>
+            <Reveal delay={240}>
+              <div className={styles.proof}>
+                <div className={styles.proofItem}>
+                  <div className={styles.proofNum}><em>8</em></div>
+                  <div className={styles.proofLabel}>Systems in the studio</div>
+                </div>
+                <div className={styles.proofItem}>
+                  <div className={styles.proofNum}>3</div>
+                  <div className={styles.proofLabel}>Live or in pilot</div>
+                </div>
+                <div className={styles.proofItem}>
+                  <div className={styles.proofNum}>5</div>
+                  <div className={styles.proofLabel}>Languages shipped</div>
+                </div>
+                <div className={styles.proofItem}>
+                  <div className={styles.proofNum}>On&#8209;prem</div>
+                  <div className={styles.proofLabel}>To cloud, as needed</div>
+                </div>
+              </div>
+            </Reveal>
           </div>
-        </Reveal>
+
+          {/* The orbit + comet stage. */}
+          <Reveal delay={160} className={styles.stage}>
+            <svg className={styles.orbit} viewBox="0 0 680 520" aria-hidden>
+              <ellipse className={styles.orbitPath} cx="340" cy="250" rx="300" ry="150" transform="rotate(-18 340 250)" />
+              <ellipse className={`${styles.orbitPath} ${styles.dim}`} cx="340" cy="250" rx="220" ry="104" transform="rotate(-18 340 250)" />
+              {/* ignition point — red, rare */}
+              <circle className={styles.ignitionGlow} cx="44" cy="372" r="16" />
+              <circle className={styles.ignition} cx="44" cy="372" r="4.5" />
+            </svg>
+
+            {/* the comet — the one thing that moves */}
+            <div className={styles.comet} aria-hidden>
+              <div className={styles.cometTail} />
+              <div className={styles.cometHead} />
+            </div>
+
+            {/* floating project chip */}
+            <div className={styles.ftag} aria-hidden>
+              <span className={styles.flogo}><img src={`${BRAND}/datum.png`} alt="" /></span>
+              <span>
+                Datum
+                <span className={styles.ftagMeta} style={{ display: 'block' }}>survey platform</span>
+              </span>
+            </div>
+
+            {/* abstract "console" card (decorative — not real data) */}
+            <div className={styles.card3d} aria-hidden>
+              <div className={styles.card3dBar}>
+                <span className={styles.card3dDot} /><span className={styles.card3dDot} /><span className={styles.card3dDot} />
+              </div>
+              <div style={{ padding: '18px 18px 22px' }}>
+                <div style={{ height: 10, width: '42%', borderRadius: 6, background: 'var(--tf-line-2)' }} />
+                <div style={{ height: 8, width: '72%', borderRadius: 6, background: 'var(--tf-line)', marginTop: 14 }} />
+                <div style={{ height: 8, width: '58%', borderRadius: 6, background: 'var(--tf-line)', marginTop: 10 }} />
+                <div style={{ display: 'flex', gap: 8, marginTop: 20 }}>
+                  <div style={{ height: 44, flex: 1, borderRadius: 8, background: 'var(--tf-paper-2)', border: '1px solid var(--tf-line)' }} />
+                  <div style={{ height: 44, flex: 1, borderRadius: 8, background: 'rgba(30,91,214,0.08)', border: '1px solid rgba(30,91,214,0.25)' }} />
+                </div>
+              </div>
+            </div>
+            <span className={styles.badge} aria-hidden>
+              <span className={styles.liveDot} /> In build · private demo
+            </span>
+          </Reveal>
+        </div>
       </header>
 
       {/* ---- Capability marquee ------------------------------------ */}
@@ -164,114 +332,129 @@ export default function TecFastPage() {
         </div>
       </div>
 
-      {/* ---- Services ---------------------------------------------- */}
-      <section id="services" className={`${styles.container} ${styles.section}`}>
-        <Reveal className={styles.sectionHead}>
-          <span className={styles.eyebrow}>What we do</span>
-          <h2 className={styles.sectionTitle}>
-            One studio for the whole build, not a hand-off chain.
-          </h2>
-          <p className={styles.sectionLede}>
-            Strategy, design, engineering, and the AI layer under one roof. You
-            work with the people who actually ship it.
-          </p>
-        </Reveal>
-        <div className={`${styles.grid} ${styles.grid3}`}>
-          {SERVICES.map((s, i) => {
-            const Icon = s.icon;
-            return (
-              <Reveal key={s.title} delay={(i % 3) * 80}>
-                <SpotlightCard className={styles.card}>
-                  <span className={styles.cardIcon}><Icon /></span>
-                  <h3 className={styles.cardTitle}>{s.title}</h3>
-                  <p className={styles.cardBody}>{s.body}</p>
-                  <div className={styles.cardTags}>
-                    {s.tags.map((t) => <span key={t} className={styles.tag}>{t}</span>)}
-                  </div>
-                </SpotlightCard>
-              </Reveal>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ---- Work / ventures --------------------------------------- */}
+      {/* ---- Work: lead features ----------------------------------- */}
       <section id="work" className={`${styles.container} ${styles.section}`}>
         <Reveal className={styles.sectionHead}>
           <span className={styles.eyebrow}>Selected work</span>
-          <h2 className={styles.sectionTitle}>What we are building.</h2>
+          <h2 className={styles.sectionTitle}>
+            Platforms the maritime industry <span className={styles.accent}>runs on.</span>
+          </h2>
           <p className={styles.sectionLede}>
-            Products and ventures from the studio. The ones ready to show
-            publicly live here.
+            Real systems for surveyors, underwriters and registries — most in
+            private pilot, framed here without client or tenant names.
           </p>
         </Reveal>
 
-        {WORK.length > 0 ? (
-          <div className={`${styles.grid} ${styles.grid3}`}>
-            {WORK.map((w, i) => (
-              <Reveal key={w.name} delay={(i % 3) * 80}>
-                <SpotlightCard className={`${styles.card} ${styles.workCard}`}>
-                  <div className={styles.workThumb}>
-                    <span className={styles.workThumbMark}>{w.mark}</span>
-                  </div>
-                  <div className={styles.workBody}>
-                    <div className={styles.workKicker}>
-                      <span className={`${styles.workStatus} ${w.status === 'building' ? styles.soon : ''}`}>
-                        {w.status === 'live' ? 'Live' : 'In build'}
-                      </span>
-                      <span className={styles.workCat}>{w.category}</span>
+        <div className={styles.featureList}>
+          {FEATURES.map((f, i) => (
+            <Reveal key={f.key}>
+              <article className={`${styles.feature} ${i % 2 === 1 ? styles.flip : ''}`}>
+                <div className={styles.featureBody}>
+                  <div className={styles.featureHead}>
+                    <span className={styles.logoChip}><img src={f.logo} alt={`${f.name} logo`} /></span>
+                    <div>
+                      <div className={styles.featureName}>{f.name}</div>
+                      <div className={styles.featureCat}>{f.cat}</div>
                     </div>
-                    <h3 className={styles.cardTitle}>{w.name}</h3>
-                    <p className={styles.cardBody}>{w.blurb}</p>
+                    <StatusTag status={f.status} />
                   </div>
-                </SpotlightCard>
+                  <p className={styles.featureBlurb}>{f.blurb}</p>
+                  <div className={styles.featureMeta}>
+                    {f.chips.map((c) => <span key={c} className={styles.chip}>{c}</span>)}
+                  </div>
+                  <div className={styles.featureLinks}>
+                    <WorkLink link={f.link} />
+                  </div>
+                </div>
+                <div className={styles.featureMedia}>
+                  <div className={styles.mediaBar}>
+                    <span className={styles.mediaDot} /><span className={styles.mediaDot} /><span className={styles.mediaDot} />
+                  </div>
+                  <div className={styles.mediaPoster}>{f.name} · screenshot on the way</div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+
+        {/* secondary grid */}
+        <div style={{ marginTop: 56 }}>
+          <Reveal>
+            <h3 className={styles.sectionTitle} style={{ fontSize: 'clamp(22px,2.8vw,30px)', marginBottom: 28 }}>
+              More from the studio
+            </h3>
+          </Reveal>
+          <div className={`${styles.grid} ${styles.grid3}`}>
+            {MINI.map((m) => (
+              <Reveal key={m.key}>
+                <article className={styles.miniCard}>
+                  <div className={styles.miniHead}>
+                    <span className={styles.logoChip}>
+                      {m.logo
+                        ? <img src={m.logo} alt={`${m.name} logo`} />
+                        : <span style={{ fontFamily: 'var(--tf-display)', fontWeight: 800, color: 'var(--tf-blue)', fontSize: 16 }}>{m.initials}</span>}
+                    </span>
+                    <div>
+                      <div className={styles.miniName}>{m.name}</div>
+                      <div className={styles.miniCat}>{m.cat}</div>
+                    </div>
+                  </div>
+                  <p className={styles.miniBlurb}>{m.blurb}</p>
+                  <div className={styles.miniFoot}>
+                    <StatusTag status={m.status} />
+                    <span className={styles.linkMuted} style={{ marginLeft: 'auto' }}>On request</span>
+                  </div>
+                </article>
               </Reveal>
             ))}
           </div>
-        ) : (
-          <>
-            {/* Ghost tiles while the real venture list is pending. */}
-            <div className={`${styles.grid} ${styles.grid3}`} aria-hidden>
-              {[0, 1, 2].map((i) => (
-                <div key={i} className={`${styles.card} ${styles.workCard}`}>
-                  <div className={styles.workThumb}>
-                    <span className={styles.workThumbMark} style={{ opacity: 0.25 }}>TF</span>
-                  </div>
-                  <div className={styles.workBody}>
-                    <div className={styles.workKicker}>
-                      <span className={`${styles.workStatus} ${styles.soon}`}>In build</span>
-                      <span className={styles.workCat}>Venture</span>
-                    </div>
-                    <h3 className={styles.cardTitle} style={{ opacity: 0.4 }}>Coming soon</h3>
-                    <p className={styles.cardBody} style={{ opacity: 0.4 }}>
-                      A TecFast Ventures build, in the studio now.
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className={styles.placeholderNote}>
-              <IconCube />
-              <span>
-                <strong>Placeholder.</strong> The real portfolio drops in here
-                the moment you send the venture list. Each tile is ready for a
-                name, category, status (live / in build), one line, and a link.
-              </span>
-            </div>
-          </>
-        )}
+        </div>
       </section>
 
-      {/* ---- Process ----------------------------------------------- */}
-      <section className={`${styles.container} ${styles.section}`}>
+      {/* ---- Shipped & live ---------------------------------------- */}
+      <section className={`${styles.container} ${styles.section}`} style={{ paddingTop: 0 }}>
+        <Reveal className={styles.sectionHead}>
+          <span className={styles.eyebrow}>Shipped &amp; live</span>
+          <h2 className={styles.sectionTitle}>In production, in the open.</h2>
+          <p className={styles.sectionLede}>
+            Public sites the studio builds and runs — multilingual, content-managed,
+            and live right now.
+          </p>
+        </Reveal>
+        <div className={styles.liveList}>
+          {LIVE.map((l) => (
+            <Reveal key={l.key}>
+              <a className={styles.liveCard} href={l.href} target="_blank" rel="noopener noreferrer">
+                <span className={styles.siteLogo}><img src={l.logo} alt={`${l.name} logo`} /></span>
+                <div>
+                  <div className={styles.featureName} style={{ fontSize: 20 }}>{l.name}</div>
+                  <div className={styles.liveHost}>{l.host} ↗</div>
+                  <p className={styles.miniBlurb} style={{ marginTop: 10 }}>{l.blurb}</p>
+                  <div className={styles.featureMeta} style={{ marginTop: 16 }}>
+                    {l.chips.map((c) => <span key={c} className={styles.chip}>{c}</span>)}
+                  </div>
+                </div>
+              </a>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ---- Approach ---------------------------------------------- */}
+      <section id="approach" className={`${styles.container} ${styles.section}`} style={{ paddingTop: 0 }}>
         <Reveal className={styles.sectionHead}>
           <span className={styles.eyebrow}>How we work</span>
-          <h2 className={styles.sectionTitle}>Fast, but never a black box.</h2>
+          <h2 className={styles.sectionTitle}>Fast, but never a <span className={styles.accent}>black box.</span></h2>
+          <p className={styles.sectionLede}>
+            A small team moving at the pace of a larger one, because the
+            repetitive engineering is automated and the process is visible the
+            whole way.
+          </p>
         </Reveal>
         <div className={styles.steps}>
-          {PROCESS.map((p) => (
+          {APPROACH.map((p, i) => (
             <Reveal key={p.title} className={styles.step}>
-              <span className={styles.stepNum} />
+              <span className={styles.stepNum}>{String(i + 1).padStart(2, '0')}</span>
               <div>
                 <h3 className={styles.stepTitle}>{p.title}</h3>
                 <p className={styles.stepBody}>{p.body}</p>
@@ -282,24 +465,25 @@ export default function TecFastPage() {
       </section>
 
       {/* ---- Studio / founders ------------------------------------- */}
-      <section id="studio" className={`${styles.container} ${styles.section}`}>
+      <section id="studio" className={`${styles.container} ${styles.section}`} style={{ paddingTop: 0 }}>
         <Reveal className={styles.sectionHead}>
           <span className={styles.eyebrow}>The studio</span>
           <h2 className={styles.sectionTitle}>Two founders, one bar for the work.</h2>
           <p className={styles.sectionLede}>
-            TecFast Ventures is small on purpose. You get the people who build it, not an
-            account manager between you and the engineers.
+            TecFast Ventures is small on purpose. You work with the people who
+            build it — not an account manager between you and the engineering.
           </p>
         </Reveal>
         <div className={`${styles.grid} ${styles.grid2}`}>
-          {FOUNDERS.map((f, i) => (
-            <Reveal key={f.name} delay={i * 90}>
+          {FOUNDERS.map((f) => (
+            <Reveal key={f.name}>
               <div className={styles.founderCard}>
-                <span className={styles.founderAvatar}>{f.initials}</span>
+                <span className={`${styles.founderAvatar} ${f.alt ? styles.alt : ''}`}>{f.initials}</span>
                 <div>
                   <div className={styles.founderName}>{f.name}</div>
                   <div className={styles.founderRole}>{f.role}</div>
                   <p className={styles.founderBio}>{f.bio}</p>
+                  {f.flag && <span className={styles.flag}>{f.flag}</span>}
                 </div>
               </div>
             </Reveal>
@@ -307,66 +491,31 @@ export default function TecFastPage() {
         </div>
       </section>
 
-      {/* ---- Content / podcast ------------------------------------- */}
-      <section className={`${styles.container} ${styles.section}`}>
-        <Reveal>
-          <div className={styles.contentBand}>
-            <div>
-              <span className={styles.eyebrow}>Content</span>
-              <h2 className={styles.sectionTitle} style={{ fontSize: 'clamp(26px, 3.4vw, 38px)' }}>
-                The TFV podcast.
-              </h2>
-              <p className={styles.sectionLede}>
-                Conversations on building with AI, where agents are actually
-                going, and what it takes to ship. The distribution arm of the
-                studio. [Placeholder: add the launch date and links.]
-              </p>
-              <div className={styles.heroCtas} style={{ justifyContent: 'flex-start', marginTop: 28 }}>
-                <a href="#contact" className={styles.btnGhost}>Get notified</a>
-              </div>
-            </div>
-            <div className={styles.waveform} aria-hidden>
-              {Array.from({ length: 44 }).map((_, i) => (
-                <span
-                  key={i}
-                  className={styles.wavebar}
-                  style={{
-                    animationDelay: `${(i % 11) * 90}ms`,
-                    animationDuration: `${1100 + (i % 7) * 120}ms`,
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
       {/* ---- Contact CTA ------------------------------------------- */}
-      <section id="contact" className={`${styles.container} ${styles.section}`}>
+      <section id="contact" className={`${styles.container} ${styles.section}`} style={{ paddingTop: 0 }}>
         <Reveal>
           <div className={styles.ctaBand}>
             <span className={styles.eyebrow} style={{ justifyContent: 'center' }}>Start a project</span>
             <h2 className={styles.ctaTitle}>
-              Have something to <span className={styles.gradText}>build</span>?
+              Have a system worth <span className={styles.accent}>building?</span>
             </h2>
             <p className={styles.ctaSub}>
-              Tell us what you are trying to ship. We will come back with how we
-              would approach it and what it takes.
+              Tell us the process you want to put on rails. We’ll come back with
+              how we’d approach it and what it takes to ship.
             </p>
             <div className={styles.heroCtas} style={{ justifyContent: 'center' }}>
               {/* Placeholder address: .example never resolves. Swap for the
                   real TecFast inbox / booking link. */}
               <a href="mailto:hello@tecfast.example" className={styles.btnPrimary}>
-                hello@tecfast.example <IconArrowRight className={styles.arrow} />
+                hello@tecfast.example <IconArrowRight className={styles.arrow} width={16} height={16} />
               </a>
               <a href="#work" className={styles.btnGhost}>See the work first</a>
             </div>
-            <div className={styles.placeholderNote} style={{ maxWidth: 520, margin: '28px auto 0', textAlign: 'left' }}>
-              <IconChat />
+            <div className={styles.note}>
               <span>
-                <strong>Placeholder contact.</strong> Send me the real TecFast
-                email and a booking link (Calendly / Cal.com) and I will wire a
-                proper contact form or inline booking in place of this.
+                <strong>Placeholder contact.</strong> Send the real TecFast email
+                and a booking link (Cal.com / Calendly) and this becomes a proper
+                contact form or inline booking.
               </span>
             </div>
           </div>
@@ -378,35 +527,34 @@ export default function TecFastPage() {
         <div className={styles.container}>
           <div className={styles.footerInner}>
             <div className={styles.footerBrand}>
-              <span className={styles.wordmark}>
-                TF<span className={styles.wordmarkFast}>V</span><span className={styles.wordmarkDot}>.</span>
+              <span className={styles.brand}>
+                <TfLogo className={styles.brandGlyph} />
+                <span className={styles.brandText}>TecFast Ventures</span>
               </span>
               <p className={styles.footerTagline}>
-                TecFast Ventures. A software studio and venture builder: we build
-                products and ship them, for ourselves and for clients.
+                A maritime-grade software &amp; AI studio. We build the platforms
+                the industry runs on — and stay on to run them.
               </p>
             </div>
             <div className={styles.footerCols}>
               <div className={styles.footerCol}>
                 <h4>Studio</h4>
-                <a href="#services">Services</a>
                 <a href="#work">Work</a>
+                <a href="#approach">Approach</a>
                 <a href="#studio">Founders</a>
                 <a href="#contact">Contact</a>
               </div>
               <div className={styles.footerCol}>
                 <h4>Connect</h4>
                 <a href="mailto:hello@tecfast.example">Email</a>
-                <a href="#contact">Start a project</a>
+                <a href="https://mpie.husayngokal.com" target="_blank" rel="noopener noreferrer">MPIE demo</a>
                 <Link href="/">husayn gokal.</Link>
               </div>
             </div>
           </div>
           <div className={styles.footerBottom}>
-            <span>&copy; {new Date().getFullYear()} TecFast Ventures. All rights reserved.</span>
-            <Link href="/" className={styles.backToPersonal}>
-              &larr; back to husayn gokal.
-            </Link>
+            <span>© {new Date().getFullYear()} TecFast Ventures. All rights reserved.</span>
+            <Link href="/" className={styles.backToPersonal}>← back to husayn gokal.</Link>
           </div>
         </div>
       </footer>

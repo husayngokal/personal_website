@@ -49,6 +49,34 @@ export const plexMono = localFont({
 });
 
 /*
+ * Saira + Fraunces — the TecFast Ventures display stack ONLY.
+ *
+ * These do not belong to the paper editorial system; they are applied to the
+ * .root wrapper inside app/tecfast/layout.tsx and nowhere else, so the main
+ * site never pays for them. Same self-hosting discipline as the families
+ * above (latin subset, kept in /fonts, OFL): no build-time dependency on
+ * Google. Both are variable fonts — one file covers the whole weight range.
+ *
+ *   Saira      — geometric techno-grotesque; the TFV wordmark + display
+ *                headlines (weights 500-900).
+ *   Fraunces   — high-contrast expressive serif, italic only here; the
+ *                second line of the two-tone hero headline (weights 400-600).
+ */
+export const saira = localFont({
+  src: [{ path: '../fonts/saira-latin-variable.woff2', weight: '500 900', style: 'normal' }],
+  display: 'swap',
+  variable: '--font-saira',
+  adjustFontFallback: false,
+});
+
+export const fraunces = localFont({
+  src: [{ path: '../fonts/fraunces-italic-latin-variable.woff2', weight: '400 600', style: 'italic' }],
+  display: 'swap',
+  variable: '--font-fraunces',
+  adjustFontFallback: false,
+});
+
+/*
  * Noto Sans Symbols 2 — Google's typography-grade symbol font that
  * renders the classic printer's manicule (☜ U+261C WHITE LEFT POINTING
  * INDEX) as a real serif-adjacent glyph rather than as a colour emoji.

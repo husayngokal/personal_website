@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { saira, fraunces } from '@/app/fonts';
 import { DocumentTheme } from '@/components/tecfast/DocumentTheme';
 import styles from './tecfast.module.css';
 
@@ -41,17 +42,18 @@ export const metadata: Metadata = {
   alternates: { canonical: '/tecfast' },
 };
 
-/* Dark chrome for the mobile browser bar, overriding the paper theme-color
-   the root layout sets. Scoped to this segment. */
+/* Light-paper chrome for the mobile browser bar. TecFast runs its own
+   near-monochrome editorial palette (see --tf-paper in tecfast.module.css),
+   distinct from the personal site's warmer beige. Scoped to this segment. */
 export const viewport: Viewport = {
-  themeColor: '#070A10',
-  colorScheme: 'dark',
+  themeColor: '#F6F3EA',
+  colorScheme: 'light',
 };
 
 export default function TecFastLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={styles.root}>
-      {/* Dark document background for overscroll; self-cleans on nav away. */}
+    <div className={`${styles.root} ${saira.variable} ${fraunces.variable}`}>
+      {/* Paper document background for overscroll; self-cleans on nav away. */}
       <DocumentTheme />
       {children}
     </div>
